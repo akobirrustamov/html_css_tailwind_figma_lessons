@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13-Mavzu · Amaliyot loyiha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a14; --bg-2:#0f0f1e;
+  --surface:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.08);
+  --text:#f8fafc; --text-dim:#94a3b8; --text-muted:#64748b;
+  --primary:#8b5cf6; --primary-2:#6366f1; --accent:#f472b6;
+  --success:#10b981; --warning:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* bg */
+.bg-effects{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.45;animation:float 20s ease-in-out infinite}
+.blob-1{width:500px;height:500px;background:var(--primary);top:-160px;left:-120px}
+.blob-2{width:440px;height:440px;background:var(--accent);bottom:-160px;right:-120px;animation-delay:-7s}
+.blob-3{width:380px;height:380px;background:var(--primary-2);top:50%;left:60%;animation-delay:-13s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-40px) scale(1.08)}66%{transform:translate(-30px,40px) scale(.94)}}
+
+/* top bar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:rgba(10,10,20,.6);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border)}
+.tb-back{display:inline-flex;align-items:center;gap:7px;color:var(--text-dim);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);transition:.2s}
+.tb-back:hover{color:var(--text);border-color:rgba(139,92,246,.4)}
+.tb-title{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--text-dim)}
+.tb-title .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 0 10px var(--primary)}
+.tb-count{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-muted);min-width:54px;text-align:right}
+@media(max-width:640px){.tb-title span.full{display:none}}
+
+/* stage */
+.stage{position:relative;z-index:1;height:100vh;display:flex;align-items:center;justify-content:center;padding:78px 22px 116px}
+.slide{display:none;width:100%;max-width:1180px;max-height:calc(100vh - 200px);overflow-y:auto;position:relative;background:linear-gradient(160deg,#ffffff,#eef1f7);color:#1e293b;border-radius:28px;padding:52px 60px;box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.9);animation:slideIn .5s cubic-bezier(.2,.7,.3,1)}
+.slide.active{display:block}
+.slide::before{content:"";position:absolute;top:-60px;right:-40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.16),transparent 70%);pointer-events:none}
+.slide::after{content:"";position:absolute;bottom:-50px;left:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(244,114,182,.14),transparent 70%);pointer-events:none}
+@keyframes slideIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.slide::-webkit-scrollbar{width:10px}
+.slide::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:10px}
+
+/* slide content */
+.slide h1{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin-bottom:20px;background:linear-gradient(120deg,#1e293b,var(--primary) 70%,var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.slide h2{font-size:clamp(24px,3.5vw,36px);font-weight:800;margin-bottom:20px;padding-left:18px;position:relative;color:#1e293b}
+.slide h2::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:6px;border-radius:6px;background:linear-gradient(var(--primary),var(--accent))}
+.slide p{font-size:clamp(15px,1.8vw,18px);color:#475569;margin-bottom:16px;max-width:900px}
+.slide p strong{color:#1e293b}
+.lead{font-size:clamp(16px,2vw,20px);color:#334155}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:30px;background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(244,114,182,.12));border:1px solid rgba(139,92,246,.25);color:var(--primary);font-size:14px;font-weight:700;margin-bottom:22px}
+
+/* lists */
+.slide ul.feat{list-style:none;margin:8px 0 18px}
+.slide ul.feat li{font-size:clamp(15px,1.8vw,17px);color:#334155;padding:8px 0 8px 30px;position:relative}
+.slide ul.feat li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 0 10px rgba(139,92,246,.5)}
+.slide ul.feat li strong{color:#1e293b}
+
+/* note box */
+.note{margin:20px 0;padding:16px 20px;border-radius:14px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-left:4px solid var(--warning);color:#78350f;font-size:15px}
+.note.info{background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.3);border-left-color:var(--primary-2);color:#3730a3}
+.note b{font-weight:700}
+
+/* definition grid */
+.defgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
+.defcard{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px;transition:.25s}
+.defcard:hover{transform:translateY(-5px);border-color:rgba(139,92,246,.4);box-shadow:0 18px 40px rgba(99,102,241,.16)}
+.defcard .ico{font-size:30px;margin-bottom:10px}
+.defcard h3{font-size:19px;font-weight:800;margin-bottom:8px;color:#1e293b}
+.defcard p{font-size:14px;color:#64748b;margin:0}
+.defcard .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--primary);background:rgba(139,92,246,.1);padding:3px 9px;border-radius:7px;margin-top:10px}
+
+/* steps */
+.steps{counter-reset:s;margin-top:10px}
+.steps .step{position:relative;padding:12px 0 12px 52px;font-size:16px;color:#334155;border-bottom:1px dashed #e2e8f0}
+.steps .step:last-child{border-bottom:0}
+.steps .step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-weight:700;display:grid;place-items:center;font-family:'JetBrains Mono',monospace}
+
+/* ===== macOS code window ===== */
+.code-win{margin:20px 0;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.35);border:1px solid #0f172a}
+.code-head{display:flex;align-items:center;gap:10px;padding:11px 14px;background:linear-gradient(90deg,#2d3548,#1e2536)}
+.lights{display:flex;gap:7px}
+.lights span{width:12px;height:12px;border-radius:50%}
+.lights .r{background:#ff5f57}.lights .y{background:#febc2e}.lights .g{background:#28c840}
+.code-name{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:#cbd5e1;font-weight:500}
+.code-act{display:flex;gap:6px}
+.code-act button{background:rgba(255,255,255,.06);border:0;color:#cbd5e1;font-size:12px;font-weight:600;padding:6px 11px;border-radius:8px;cursor:pointer;transition:.2s;font-family:inherit}
+.code-act button:hover{background:rgba(139,92,246,.5);color:#fff}
+.code-act button.done{background:var(--success);color:#fff}
+.code-body{margin:0;padding:18px 20px;background:#0d1117;color:#e6edf3;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7;white-space:pre;overflow:auto;max-height:50vh;tab-size:2;outline:none;caret-color:var(--accent)}
+.code-body:focus{background:#0e1320;box-shadow:inset 0 0 0 1px rgba(139,92,246,.4)}
+.code-body::-webkit-scrollbar{height:10px;width:10px}
+.code-body::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:10px}
+.code-body{scrollbar-color:var(--primary) transparent;scrollbar-width:thin}
+.tok-tag{color:#7ee787}.tok-attr{color:#79c0ff}.tok-str{color:#a5d6ff}.tok-com{color:#8b949e;font-style:italic}.tok-punct{color:#c9d1d9}
+
+/* toast */
+#toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%) translateY(20px);z-index:9999;background:#1e293b;color:#fff;padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid rgba(139,92,246,.4);box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== controls ===== */
+.progress-line{position:fixed;left:0;right:0;bottom:78px;height:3px;background:rgba(255,255,255,.06);z-index:39}
+.progress-line .bar{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));box-shadow:0 0 14px var(--primary);transition:width .35s}
+.controls{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;padding:14px 22px;background:rgba(10,10,20,.6);backdrop-filter:blur(20px) saturate(180%);border-top:1px solid var(--border)}
+.arrow{width:38px;height:38px;flex-shrink:0;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.arrow:hover:not(:disabled){border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.15)}
+.arrow:disabled{opacity:.35;cursor:not-allowed}
+.dots{flex:1;display:flex;gap:7px;overflow-x:auto;padding:4px;scrollbar-width:none}
+.dots::-webkit-scrollbar{display:none}
+.dots button{flex-shrink:0;width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.dots button:hover{color:var(--text);border-color:rgba(139,92,246,.4)}
+.dots button.visited{background:rgba(99,102,241,.12);color:#a5b4fc}
+.dots button.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent;transform:scale(1.08);box-shadow:0 6px 18px rgba(139,92,246,.5)}
+
+/* watermark */
+#wm{position:fixed;bottom:96px;right:12px;z-index:9999;background:rgba(15,15,25,.75);backdrop-filter:blur(10px);border:1px solid rgba(139,92,246,.3);padding:6px 14px;border-radius:20px;font-size:11px;color:rgba(255,255,255,.85);box-shadow:0 4px 20px rgba(139,92,246,.2);user-select:none;pointer-events:none}
+
+@media(max-width:640px){.slide{padding:34px 22px}.stage{padding:74px 12px 120px}}
+@media print{.topbar,.controls,.progress-line,.bg-effects,#wm{display:none}.slide{display:block!important;page-break-after:always;box-shadow:none;max-height:none;margin-bottom:20px}.stage{height:auto;display:block}body{overflow:auto}}
+</style>
+</head>
+<body>
+<div class="bg-effects"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+
+<div class="topbar">
+  <a class="tb-back" href="../index.html">← Roadmap</a>
+  <div class="tb-title"><span class="dot"></span> 13-Mavzu <span class="full">· Amaliyot loyiha</span></div>
+  <div class="tb-count" id="counter">1 / 11</div>
+</div>
+
+<div class="stage" id="stage">
+
+  <!-- 1. TITLE -->
+  <section class="slide active" style="text-align:center">
+    <div class="pill" style="margin-left:auto;margin-right:auto">⚡ 13-Mavzu</div>
+    <h1>Amaliyot loyiha — Vizit kartochka sahifasi</h1>
+    <p class="lead" style="margin:0 auto 18px">Endi siz o'rgangan barcha HTML bilimlarni birlashtirib, to'liq shaxsiy "Vizit kartochka" sahifasini yasaymiz. Bu — HTML bo'limining yakuniy amaliy loyihasi!</p>
+    <div class="note info" style="max-width:640px;margin:24px auto 0;text-align:left"><b>Dars maqsadi:</b> Faqat HTML yordamida (hech qanday CSS bezaksiz) o'zingiz haqingizdagi to'liq, ishlaydigan veb-sahifani qadam-baqadam qurish va uni brauzerda ochib ko'rish.</div>
+  </section>
+
+  <!-- 2. Loyiha rejasi -->
+  <section class="slide">
+    <h2>Loyiha rejasi</h2>
+    <p>Vizit kartochka sahifamiz quyidagi qismlardan iborat bo'ladi. Biz ularni ketma-ket, bitta-bittadan quramiz:</p>
+    <div class="steps">
+      <div class="step"><strong>Header</strong> — ism-familiya va kasbingiz (h1, h2)</div>
+      <div class="step"><strong>Rasm</strong> — o'zingizning suratingiz (img)</div>
+      <div class="step"><strong>Haqida</strong> — siz haqingizda qisqa paragraf (p)</div>
+      <div class="step"><strong>Ko'nikmalar</strong> — bilimlaringiz ro'yxati (ul, li)</div>
+      <div class="step"><strong>Aloqa</strong> — email, telefon va ijtimoiy tarmoq havolalari (a)</div>
+      <div class="step"><strong>Footer</strong> — sahifa pastidagi mualliflik matni (footer)</div>
+    </div>
+    <div class="note info"><b>Reja shu!</b> Har bir qadam alohida slaydda — keyin esa hammasini bitta to'liq faylga birlashtiramiz.</div>
+  </section>
+
+  <!-- 3. 1-qadam: Skelet va header -->
+  <section class="slide">
+    <h2>1-qadam: Skelet va header</h2>
+    <p>Avval har doimgidek HTML skeletini yozamiz. So'ng <strong>&lt;body&gt;</strong> ichiga <strong>&lt;header&gt;</strong> qo'shib, ism va kasbni joylaymiz.</p>
+    <div class="code-win"><pre class="code-body" data-file="skelet.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Vizit kartochka&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;header&gt;
+      &lt;h1&gt;Akobir Rustamov&lt;/h1&gt;
+      &lt;h2&gt;Frontend dasturchi&lt;/h2&gt;
+    &lt;/header&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div class="note"><b>💡</b> <code>&lt;header&gt;</code> — sahifaning yuqori, "shapka" qismini bildiruvchi semantik teg.</div>
+  </section>
+
+  <!-- 4. 2-qadam: Rasm va haqida -->
+  <section class="slide">
+    <h2>2-qadam: Rasm va haqida</h2>
+    <p>Endi suratingizni qo'shamiz. <strong>&lt;figure&gt;</strong> rasm va uning izohini birlashtiradi. So'ng o'zingiz haqingizda <strong>&lt;p&gt;</strong> paragraf yozamiz.</p>
+    <div class="code-win"><pre class="code-body" data-file="haqida.html">&lt;figure&gt;
+  &lt;img src="rasm.jpg" alt="Akobirning surati" width="200"&gt;
+  &lt;figcaption&gt;Mening suratim&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;
+  Salom! Men Akobir Rustamov. Toshkentda yashayman va
+  veb-saytlar yarataman. HTML va CSS bilan ishlashni
+  juda yaxshi ko'raman.
+&lt;/p&gt;</pre></div>
+    <div class="note"><b>💡</b> <code>alt</code> atributi — rasm yuklanmasa ko'rinadigan matn. Uni har doim yozing!</div>
+  </section>
+
+  <!-- 5. 3-qadam: Ko'nikmalar ro'yxati -->
+  <section class="slide">
+    <h2>3-qadam: Ko'nikmalar ro'yxati</h2>
+    <p>Bilimlaringizni tartibsiz ro'yxat <strong>&lt;ul&gt;</strong> ichida har birini <strong>&lt;li&gt;</strong> bilan sanab chiqamiz.</p>
+    <div class="code-win"><pre class="code-body" data-file="konikmalar.html">&lt;h2&gt;Mening ko'nikmalarim&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+  &lt;li&gt;Git va GitHub&lt;/li&gt;
+&lt;/ul&gt;</pre></div>
+    <div class="note info"><b>Eslatma:</b> <code>&lt;ul&gt;</code> — tartibsiz (belgili) ro'yxat. Agar raqamli tartib kerak bo'lsa <code>&lt;ol&gt;</code> dan foydalaning.</div>
+  </section>
+
+  <!-- 6. 4-qadam: Aloqa havolalari -->
+  <section class="slide">
+    <h2>4-qadam: Aloqa havolalari</h2>
+    <p>Havolalar <strong>&lt;a&gt;</strong> teg orqali yasaladi. <code>mailto:</code> email ochadi, <code>tel:</code> qo'ng'iroq qiladi, oddiy URL esa saytga olib boradi.</p>
+    <div class="code-win"><pre class="code-body" data-file="aloqa.html">&lt;h2&gt;Men bilan bog'lanish&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="mailto:akobir@example.com"&gt;Email yuborish&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="tel:+998901234567"&gt;Qo'ng'iroq qilish&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://t.me/akobir"&gt;Telegram&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://github.com/akobir"&gt;GitHub&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre></div>
+    <div class="note"><b>💡</b> Tashqi saytlarni yangi oynada ochish uchun <code>target="_blank"</code> qo'shing.</div>
+  </section>
+
+  <!-- 7. 5-qadam: Footer -->
+  <section class="slide">
+    <h2>5-qadam: Footer</h2>
+    <p>Sahifaning eng pastiga <strong>&lt;footer&gt;</strong> qo'shamiz. <code>&amp;copy;</code> belgisi mualliflik (©) belgisini chiqaradi.</p>
+    <div class="code-win"><pre class="code-body" data-file="footer.html">&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2026 Akobir Rustamov. Barcha huquqlar himoyalangan.&lt;/p&gt;
+&lt;/footer&gt;</pre></div>
+    <div class="note info"><b>Maxsus belgilar:</b> <code>&amp;copy;</code> → ©, <code>&amp;amp;</code> → &amp;, <code>&amp;lt;</code> → &lt;. Ular "HTML entity" deb ataladi.</div>
+  </section>
+
+  <!-- 8. TO'LIQ KOD -->
+  <section class="slide">
+    <h2>To'liq kod — vizit.html</h2>
+    <p>Mana barcha qadamlar birlashtirilgan, to'liq ishlaydigan sahifa. Uni nusxalab <code>vizit.html</code> nomi bilan saqlang 👇</p>
+    <div class="code-win"><pre class="code-body" data-file="vizit.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Akobir Rustamov — Vizit kartochka&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+
+    &lt;header&gt;
+      &lt;h1&gt;Akobir Rustamov&lt;/h1&gt;
+      &lt;h2&gt;Frontend dasturchi&lt;/h2&gt;
+    &lt;/header&gt;
+
+    &lt;figure&gt;
+      &lt;img src="rasm.jpg" alt="Akobirning surati" width="200"&gt;
+      &lt;figcaption&gt;Mening suratim&lt;/figcaption&gt;
+    &lt;/figure&gt;
+
+    &lt;p&gt;
+      Salom! Men Akobir Rustamov. Toshkentda yashayman va
+      veb-saytlar yarataman. HTML o'rganishni endi tugatdim.
+    &lt;/p&gt;
+
+    &lt;h2&gt;Mening ko'nikmalarim&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;CSS&lt;/li&gt;
+      &lt;li&gt;JavaScript&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h2&gt;Men bilan bog'lanish&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="mailto:akobir@example.com"&gt;Email&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="tel:+998901234567"&gt;Telefon&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="https://t.me/akobir"&gt;Telegram&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;footer&gt;
+      &lt;p&gt;&amp;copy; 2026 Akobir Rustamov.&lt;/p&gt;
+    &lt;/footer&gt;
+
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+  </section>
+
+  <!-- 9. Natija haqida -->
+  <section class="slide">
+    <h2>Natija qanday ko'rinadi?</h2>
+    <p>Faylni saqlab, brauzerda ochsangiz, quyidagilarni ko'rasiz:</p>
+    <ul class="feat">
+      <li>Yuqorida katta <strong>ismingiz</strong> va ostida kasbingiz</li>
+      <li>Suratingiz va uning ostida izoh</li>
+      <li>O'zingiz haqingizdagi paragraf</li>
+      <li>Belgili ro'yxat ko'rinishidagi <strong>ko'nikmalar</strong></li>
+      <li>Bosish mumkin bo'lgan (ko'k, tagi chizilgan) <strong>havolalar</strong></li>
+      <li>Pastda mualliflik matni</li>
+    </ul>
+    <div class="note info"><b>Sinab ko'ring!</b> Faylni brauzerda oching (ikki marta bosing yoki F5). Hozircha bezaksiz, oddiy ko'rinadi — bu normal. Keyingi bo'limda CSS bilan uni chiroyli qilamiz!</div>
+  </section>
+
+  <!-- 10. Qo'shimcha topshiriqlar -->
+  <section class="slide">
+    <h2>Qo'shimcha topshiriqlar</h2>
+    <p>Loyihangizni boyitish uchun quyidagilarni qo'shib ko'ring:</p>
+    <ul class="feat">
+      <li><strong>Jadval qo'shing:</strong> <code>&lt;table&gt;</code> bilan tajriba yoki ta'lim tarixini ko'rsating</li>
+      <li><strong>Ko'proq havola:</strong> Instagram, LinkedIn, shaxsiy portfolio sahifangizni qo'shing</li>
+      <li><strong>Video joylang:</strong> <code>&lt;video&gt;</code> yoki YouTube <code>&lt;iframe&gt;</code> bilan tanishuv roligi</li>
+      <li><strong>Bo'limlarni ajrating:</strong> <code>&lt;hr&gt;</code> chiziq yoki <code>&lt;section&gt;</code> bilan tartibga soling</li>
+      <li><strong>Til qo'shimcha:</strong> Hobbi, sevimli kitoblar ro'yxatini <code>&lt;ol&gt;</code> bilan yozing</li>
+    </ul>
+    <div class="note"><b>💡 Maslahat:</b> Har bir yangi tegni qo'shgach, brauzerni yangilab natijani darhol kuzating.</div>
+  </section>
+
+  <!-- 11. Yakun -->
+  <section class="slide" style="text-align:center">
+    <div class="pill" style="margin-left:auto;margin-right:auto">✅ Yakun</div>
+    <h1>Tabriklaymiz! HTML bo'limi tugadi 🎉</h1>
+    <p class="lead" style="margin:0 auto 18px">Siz noldan boshlab to'liq veb-sahifa yaratishni o'rgandingiz. Endi HTML — sizning qo'lingizdagi qurol!</p>
+    <ul class="feat" style="display:inline-block;text-align:left;margin:10px auto 24px">
+      <li>Teglar, hujjat strukturasi va sarlavhalar</li>
+      <li>Matn, ro'yxatlar, havola va rasmlar</li>
+      <li>Jadval, forma va semantik teglar</li>
+      <li>Va nihoyat — to'liq amaliy loyiha qurish</li>
+    </ul>
+    <div class="note info" style="max-width:580px;margin:0 auto;text-align:left"><b>Keyingi bo'lim →</b> <b>CSS</b> bilan dizayn beramiz! Endi yaratgan vizit kartochkangizni ranglar, shriftlar va chiroyli joylashuv bilan jonlantirsamiz.</div>
+  </section>
+
+</div>
+
+<div id="toast"></div>
+
+<div class="progress-line"><div class="bar" id="bar"></div></div>
+<div class="controls">
+  <button class="arrow" id="prev" aria-label="Oldingi">◀</button>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" id="next" aria-label="Keyingi">▶</button>
+</div>
+
+<script>
+/* ===== Slide engine ===== */
+const slides=[...document.querySelectorAll('.slide')];
+const dotsBox=document.getElementById('dots');
+const counter=document.getElementById('counter');
+const bar=document.getElementById('bar');
+const prevB=document.getElementById('prev'), nextB=document.getElementById('next');
+let cur=0; const total=slides.length;
+
+slides.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.textContent=String(i+1).padStart(2,'0');
+  b.addEventListener('click',()=>go(i));
+  dotsBox.appendChild(b);
+});
+const dots=[...dotsBox.children];
+
+function go(i){
+  if(i<0||i>=total)return;
+  slides[cur].classList.remove('active');
+  cur=i;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop=0;
+  update();
+}
+function update(){
+  counter.textContent=(cur+1)+' / '+total;
+  bar.style.width=((cur+1)/total*100)+'%';
+  prevB.disabled=cur===0; nextB.disabled=cur===total-1;
+  dots.forEach((d,i)=>{
+    d.classList.toggle('active',i===cur);
+    d.classList.toggle('visited',i<cur);
+  });
+  const a=dots[cur];
+  if(a)a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+prevB.addEventListener('click',()=>go(cur-1));
+nextB.addEventListener('click',()=>go(cur+1));
+update();
+
+/* keyboard */
+document.addEventListener('keydown',e=>{
+  if(document.activeElement&&document.activeElement.isContentEditable)return;
+  if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){e.preventDefault();go(0)}
+  else if(e.key==='End'){e.preventDefault();go(total-1)}
+});
+
+/* ===== Code windows ===== */
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+function highlight(code){
+  // 'code' is already HTML-escaped text. Order matters: attributes first so that
+  // the markup we inject (which itself contains class="...") is never re-matched.
+  return code
+    .replace(/([a-zA-Z-]+)=(&quot;|")(.*?)(&quot;|")/g,'<span class="tok-attr">$1</span>=<span class="tok-str">$2$3$4</span>')
+    .replace(/(&lt;!--[\s\S]*?--&gt;)/g,'<span class="tok-com">$1</span>')
+    .replace(/(&lt;\/?)([a-zA-Z0-9]+)/g,'$1<span class="tok-tag">$2</span>');
+}
+document.querySelectorAll('pre.code-body').forEach(pre=>{
+  const raw=pre.textContent;           // unescaped real text (for copy)
+  const escaped=pre.innerHTML;          // escaped version (for display)
+  const file=pre.dataset.file||'index.html';
+  const win=pre.closest('.code-win');
+  pre.dataset.raw=raw;
+  pre.setAttribute('contenteditable','true');
+  pre.setAttribute('spellcheck','false');
+  pre.innerHTML=highlight(escaped);
+  const head=document.createElement('div');
+  head.className='code-head';
+  head.innerHTML='<div class="lights"><span class="r"></span><span class="y"></span><span class="g"></span></div>'+
+                 '<div class="code-name">📄 '+file+'</div>'+
+                 '<div class="code-act"><button class="reset">↺ Reset</button><button class="copy">📋 Nusxa</button></div>';
+  win.insertBefore(head,pre);
+  head.querySelector('.copy').addEventListener('click',function(){
+    navigator.clipboard.writeText(pre.textContent).then(()=>{
+      this.classList.add('done');this.textContent='✓ Nusxalandi';toast('Kod nusxalandi!');
+      setTimeout(()=>{this.classList.remove('done');this.textContent='📋 Nusxa'},1600);
+    });
+  });
+  head.querySelector('.reset').addEventListener('click',function(){
+    pre.innerHTML=highlight(pre.dataset.raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
+    toast('Asl holatga qaytdi');
+  });
+});
+
+/* ===== Watermark ===== */
+(function(){
+  var _a=[169,32,77,117,97,108,108,105,102,58,32,82,117,115,116,97,109,111,118,32,65,107,111,98,105,114];
+  function _b(){return String.fromCharCode.apply(null,_a);}
+  function _mk(){var e=document.createElement('div');e.id='wm';e.textContent=_b();return e;}
+  function _ensure(){if(!document.getElementById('wm'))document.body.appendChild(_mk());}
+  _ensure();
+  for(var i=0;i<5;i++){var h=document.createElement('span');h.style.cssText=i%2?'display:none':'position:absolute;left:-99999px;top:-99999px';h.textContent=_b();document.body.appendChild(h);}
+  try{var _o=new MutationObserver(function(){_ensure();});_o.observe(document.body,{childList:true,subtree:true});}catch(e){}
+  setInterval(_ensure,1500);
+  try{Object.defineProperty(window,'_x94k7t9r5_sig',{value:_b(),writable:false,configurable:false});}catch(e){}
+  try{console.log('%c'+_b(),'background:linear-gradient(90deg,#8b5cf6,#f472b6);color:#fff;padding:6px 14px;border-radius:8px;font-weight:700;font-size:13px');}catch(e){}
+})();
+</script>
+</body>
+</html>

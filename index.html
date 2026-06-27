@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontend Developer Roadmap 2026 — HTML / CSS / Tailwind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a14; --bg-2:#0f0f1e;
+  --surface:rgba(255,255,255,0.04); --surface-hover:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.08); --border-hover:rgba(139,92,246,0.4);
+  --text:#f8fafc; --text-dim:#94a3b8; --text-muted:#64748b;
+  --primary:#8b5cf6; --primary-2:#6366f1; --accent:#f472b6;
+  --success:#10b981; --warning:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg); color:var(--text);
+  min-height:100vh; overflow-x:hidden; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== Background effects ===== */
+.bg-effects{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 18s ease-in-out infinite}
+.blob-1{width:520px;height:520px;background:var(--primary);top:-160px;left:-120px}
+.blob-2{width:460px;height:460px;background:var(--accent);bottom:-140px;right:-100px;animation-delay:-6s}
+.blob-3{width:400px;height:400px;background:var(--primary-2);top:40%;left:55%;animation-delay:-11s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-50px) scale(1.08)}66%{transform:translate(-30px,40px) scale(.94)}}
+.grid-pattern{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 40%,transparent 100%);
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 40%,transparent 100%);
+}
+/* ===== Nav ===== */
+nav{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 32px;
+  background:rgba(10,10,20,.6);backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--border);
+}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;font-size:18px;box-shadow:0 4px 20px rgba(139,92,246,.4)}
+.nav-links{display:flex;gap:8px}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:9px;transition:.2s}
+.nav-links a:hover{color:var(--text);background:var(--surface)}
+@media(max-width:680px){.nav-links{display:none}}
+
+/* ===== Layout ===== */
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ===== Hero ===== */
+header.hero{text-align:center;padding:72px 0 48px}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 16px;border-radius:30px;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:13px;color:var(--text-dim);font-weight:500;margin-bottom:26px;
+}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.hero h1{
+  font-size:clamp(38px,7vw,68px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:20px;
+  background:linear-gradient(120deg,#fff 20%,var(--primary) 55%,var(--accent) 90%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{max-width:620px;margin:0 auto 36px;color:var(--text-dim);font-size:clamp(15px,2vw,18px)}
+.stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 28px;min-width:130px}
+.stat b{display:block;font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;background:linear-gradient(120deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat span{font-size:13px;color:var(--text-muted)}
+
+/* ===== Track ===== */
+.track{padding:40px 0 8px}
+.track-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.track-icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff}
+.track-html .track-icon{background:linear-gradient(135deg,#e34f26,#f06529)}
+.track-css .track-icon{background:linear-gradient(135deg,#264de4,#2965f1)}
+.track-tw .track-icon{background:linear-gradient(135deg,#06b6d4,#0ea5e9)}
+.track-figma .track-icon{background:linear-gradient(135deg,#a259ff,#f24e1e)}
+.track-head h2{font-size:26px;font-weight:800}
+.track-head .ts{color:var(--text-muted);font-size:14px;margin-left:auto;font-family:'JetBrains Mono',monospace}
+.track-sub{color:var(--text-dim);font-size:15px;margin:2px 0 24px 60px}
+@media(max-width:680px){.track-sub{margin-left:0}}
+
+/* ===== Cards grid ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{
+  position:relative;background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:22px;overflow:hidden;
+  transition:transform .25s,border-color .25s,background .25s;text-decoration:none;color:inherit;display:flex;flex-direction:column;
+}
+.card::before{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.13),transparent 60%);transition:opacity .3s}
+.card:not(.disabled):hover{transform:translateY(-6px);border-color:var(--border-hover);background:var(--surface-hover)}
+.card:not(.disabled):hover::before{opacity:1}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-num{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px}
+.status.ready{background:rgba(16,185,129,.12);color:var(--success);border:1px solid rgba(16,185,129,.3)}
+.status.soon{background:rgba(148,163,184,.1);color:var(--text-muted);border:1px solid var(--border)}
+.status.ready .dot{width:6px;height:6px;border-radius:50%;background:var(--success);animation:pulse 2s infinite}
+.card h3{font-size:18px;font-weight:700;margin-bottom:12px}
+.card ul{list-style:none;margin-bottom:18px;flex:1}
+.card ul li{font-size:13px;color:var(--text-dim);padding:3px 0 3px 16px;position:relative}
+.card ul li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:50%;background:var(--primary)}
+.cta{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:10px 16px;border-radius:11px;border:1px solid transparent;transition:.2s;margin-top:auto}
+.card:not(.disabled) .cta{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff}
+.card:not(.disabled):hover .cta{box-shadow:0 8px 24px rgba(139,92,246,.4)}
+.card.disabled{opacity:.55;cursor:not-allowed}
+.card.disabled .cta{background:var(--surface);color:var(--text-muted);border-color:var(--border)}
+
+/* ===== Footer ===== */
+footer{text-align:center;padding:60px 24px 90px;color:var(--text-muted);font-size:13px;position:relative;z-index:1}
+footer .sep{margin:0 8px;opacity:.4}
+
+/* ===== Watermark ===== */
+#wm{position:fixed;bottom:12px;right:12px;z-index:9999;background:rgba(15,15,25,.75);backdrop-filter:blur(10px);border:1px solid rgba(139,92,246,.3);padding:6px 14px;border-radius:20px;font-size:11px;color:rgba(255,255,255,.85);box-shadow:0 4px 20px rgba(139,92,246,.2);user-select:none;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="bg-effects"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<div class="grid-pattern"></div>
+
+<nav>
+  <div class="logo"><div class="logo-mark">⚡</div> Frontend Roadmap</div>
+  <div class="nav-links">
+    <a href="#html">HTML</a>
+    <a href="#css">CSS</a>
+    <a href="#tailwind">Tailwind</a>
+    <a href="#figma">Figma</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="badge"><span class="pulse-dot"></span> Frontend Developer Roadmap 2026</div>
+    <h1>HTML, CSS &amp; Tailwind<br>noldan professionalgacha</h1>
+    <p>Interaktiv slayd-darslar bilan zamonaviy veb-saytlar yaratishni o'rganing. Har bir dars — jonli kod misollari, amaliyot va o'zbek tilida sodda tushuntirish.</p>
+    <div class="stats">
+      <div class="stat"><b id="st-topics">47</b><span>Mavzu</span></div>
+      <div class="stat"><b>250+</b><span>Kod misoli</span></div>
+      <div class="stat"><b>4</b><span>Bo'lim</span></div>
+    </div>
+  </header>
+
+  <section class="track track-html" id="html">
+    <div class="track-head"><div class="track-icon">&lt;/&gt;</div><h2>HTML</h2><span class="ts" id="ts-html"></span></div>
+    <p class="track-sub">Veb-sahifaning skeleti — teglar, struktura va kontent.</p>
+    <div class="grid" id="grid-html"></div>
+  </section>
+
+  <section class="track track-css" id="css">
+    <div class="track-head"><div class="track-icon">#</div><h2>CSS</h2><span class="ts" id="ts-css"></span></div>
+    <p class="track-sub">Dizayn va stillar — ranglar, joylashuv, Flexbox va Grid.</p>
+    <div class="grid" id="grid-css"></div>
+  </section>
+
+  <section class="track track-tw" id="tailwind">
+    <div class="track-head"><div class="track-icon">~</div><h2>Tailwind CSS</h2><span class="ts" id="ts-tw"></span></div>
+    <p class="track-sub">Utility-first framework — tez va zamonaviy dizayn klasslar bilan.</p>
+    <div class="grid" id="grid-tw"></div>
+  </section>
+
+  <section class="track track-figma" id="figma">
+    <div class="track-head"><div class="track-icon">✦</div><h2>Figma</h2><span class="ts" id="ts-figma"></span></div>
+    <p class="track-sub">Dizayndan kodga — Figmada chizish, CSS olish va Google Fonts ulash.</p>
+    <div class="grid" id="grid-figma"></div>
+  </section>
+</div>
+
+<footer>
+  Frontend Roadmap 2026 <span class="sep">•</span> O'zbek tilida interaktiv darslar <span class="sep">•</span> <span id="yr">2026</span>
+</footer>
+
+<script>
+/* ====== Lessons data (ready: true => link aktiv) ====== */
+const DATA = {
+  html: { dir:'html', list:[
+    {f:'01-tanishuv',     t:'HTML bilan tanishuv', topics:['HTML nima?','Brauzer qanday ishlaydi','Birinchi fayl'], ready:true},
+    {f:'02-struktura',    t:'Hujjat strukturasi',  topics:['DOCTYPE','head va body','meta teglar'], ready:true},
+    {f:'03-matn',         t:'Matn teglari',         topics:['h1-h6 sarlavhalar','paragraf p','br, hr'], ready:true},
+    {f:'04-format',       t:'Matnni formatlash',    topics:['strong, b','em, i','mark, small'], ready:true},
+    {f:'05-royxat',       t:'Ro\'yxatlar',          topics:['ul, ol','li elementlari','ichma-ich ro\'yxat'], ready:true},
+    {f:'06-havola',       t:'Havolalar (Links)',    topics:['a href','target','anchor'], ready:true},
+    {f:'07-rasm',         t:'Rasmlar',              topics:['img, src, alt','figure','o\'lcham'], ready:true},
+    {f:'08-jadval',       t:'Jadvallar',            topics:['table, tr, td','th sarlavha','colspan'], ready:true},
+    {f:'09-forma',        t:'Formalar',             topics:['form, input','label','button'], ready:true},
+    {f:'10-input',        t:'Input turlari',        topics:['text, email','radio, checkbox','date, file'], ready:true},
+    {f:'11-semantik',     t:'Semantik teglar',      topics:['header, nav','main, section','footer'], ready:true},
+    {f:'12-media',        t:'Media',                topics:['audio','video','iframe'], ready:true},
+    {f:'13-loyiha',       t:'Amaliyot loyiha',      topics:['Vizit kartochka','to\'liq sahifa','yakuniy'], ready:true},
+  ]},
+  css: { dir:'css', list:[
+    {f:'01-tanishuv',  t:'CSS bilan tanishuv', topics:['CSS nima?','Ulash usullari','Birinchi stil'], ready:true},
+    {f:'02-selektor',  t:'Selektorlar',        topics:['element','class .','id #'], ready:true},
+    {f:'03-rang',      t:'Rang va fon',        topics:['color','background','gradient'], ready:true},
+    {f:'04-matn',      t:'Matn stillari',      topics:['font-size','font-weight','text-align'], ready:true},
+    {f:'05-boxmodel',  t:'Box Model',          topics:['margin','padding','border'], ready:true},
+    {f:'06-display',   t:'Display & Position', topics:['block, inline','relative','absolute, fixed'], ready:true},
+    {f:'07-flexbox',   t:'Flexbox',            topics:['flex-direction','justify-content','align-items'], ready:true},
+    {f:'08-grid',      t:'CSS Grid',           topics:['grid-template','gap','joylashuv'], ready:true},
+    {f:'09-border',    t:'Border & Shadow',    topics:['border-radius','box-shadow','text-shadow'], ready:true},
+    {f:'10-transition',t:'Transition & Transform',topics:['hover effekt','scale, rotate','translate'], ready:true},
+    {f:'11-loyiha',    t:'Amaliyot loyiha',    topics:['Card yasash','dizayn','yakuniy'], ready:true},
+  ]},
+  tw: { dir:'tailwind', list:[
+    {f:'01-tanishuv',   t:'Tailwind bilan tanishuv', topics:['Utility-first nima','CDN ulash','Birinchi klass'], ready:true},
+    {f:'02-rang',       t:'Rang va fon',             topics:['bg-*','text-*','palitra'], ready:true},
+    {f:'03-spacing',    t:'Spacing',                 topics:['p-*, m-*','px, py','mx, my'], ready:true},
+    {f:'04-typography', t:'Typography',              topics:['text-*','font-bold','text-center'], ready:true},
+    {f:'05-sizing',     t:'O\'lcham (Sizing)',       topics:['w-*, h-*','max-w','min-h'], ready:true},
+    {f:'06-flexbox',    t:'Flexbox',                 topics:['flex','justify-*','items-*'], ready:true},
+    {f:'07-grid',       t:'Grid',                    topics:['grid','grid-cols-*','gap-*'], ready:true},
+    {f:'08-border',     t:'Border & Radius',         topics:['border','rounded-*','shadow-*'], ready:true},
+    {f:'09-hover',      t:'Hover & States',          topics:['hover:','focus:','active:'], ready:true},
+    {f:'10-transition', t:'Transition & Animation',  topics:['transition','duration','animate-*'], ready:true},
+    {f:'11-responsive', t:'Responsive',              topics:['sm:, md:','lg:, xl:','mobil dizayn'], ready:true},
+    {f:'12-komponent',  t:'Komponentlar',            topics:['Tugma','Card','Navbar'], ready:true},
+    {f:'13-loyiha',     t:'Amaliyot loyiha',         topics:['Profile sahifa','to\'liq dizayn','yakuniy'], ready:true},
+  ]},
+  figma: { dir:'figma', list:[
+    {f:'01-tanishuv',  t:'Inspect paneli',          topics:['Inspect nima?','CSS olish','Copy CSS'],        ready:true},
+    {f:'02-tahlil',    t:'Maketni tahlil qilish',   topics:['Bloklar','Div reja','Box model'],              ready:true},
+    {f:'03-rang-font', t:'Rang va tipografiya',      topics:['color','font-size','Google Fonts'],            ready:true},
+    {f:'04-spacing',   t:'Spacing: padding/margin',  topics:['padding','margin','gap'],                      ready:true},
+    {f:'05-header',    t:'Header / Navbar',           topics:['Flexbox','nav','header CSS'],                 ready:true},
+    {f:'06-card',      t:'Kartochkalar (Card)',        topics:['box-shadow','border-radius','hover'],         ready:true},
+    {f:'07-forma',     t:'Forma (Login)',              topics:['input','form','CSS stillar'],                 ready:true},
+    {f:'08-rasm-svg',  t:'Rasm va ikonlar',            topics:['img tag','SVG','eksport'],                   ready:true},
+    {f:'09-hover',     t:'Hover holatlari',            topics:[':hover','transition','transform'],            ready:true},
+    {f:'10-loyiha',    t:'Landing page amaliyoti',     topics:['header + hero','cards','footer'],            ready:true},
+  ]},
+};
+
+function cardHTML(item, dir, idx){
+  const num = String(idx+1).padStart(2,'0');
+  const lis = item.topics.map(x=>`<li>${x}</li>`).join('');
+  if(item.ready){
+    return `<a class="card" href="${dir}/${item.f}.html" target="_blank">
+      <div class="card-top"><span class="card-num">${num}</span><span class="status ready"><span class="dot"></span>Tayyor</span></div>
+      <h3>${item.t}</h3><ul>${lis}</ul>
+      <span class="cta">Prezentatsiyani ochish →</span></a>`;
+  }
+  return `<div class="card disabled">
+    <div class="card-top"><span class="card-num">${num}</span><span class="status soon">Tez orada</span></div>
+    <h3>${item.t}</h3><ul>${lis}</ul>
+    <span class="cta">Tez orada</span></div>`;
+}
+function render(key,gridId,tsId){
+  const d=DATA[key];
+  document.getElementById(gridId).innerHTML=d.list.map((it,i)=>cardHTML(it,d.dir,i)).join('');
+  document.getElementById(tsId).textContent=d.list.length+' dars';
+}
+render('html','grid-html','ts-html');
+render('css','grid-css','ts-css');
+render('tw','grid-tw','ts-tw');
+render('figma','grid-figma','ts-figma');
+
+/* hover glow follow */
+document.querySelectorAll('.card:not(.disabled)').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+});
+
+/* ====== Watermark (himoyalangan) ====== */
+(function(){
+  var _a=[169,32,77,117,97,108,108,105,102,58,32,82,117,115,116,97,109,111,118,32,65,107,111,98,105,114];
+  function _b(){return String.fromCharCode.apply(null,_a);}
+  function _mk(){var e=document.createElement('div');e.id='wm';e.textContent=_b();return e;}
+  function _ensure(){if(!document.getElementById('wm')){document.body.appendChild(_mk());}}
+  _ensure();
+  // 5 ta yashirin nusxa
+  for(var i=0;i<5;i++){var h=document.createElement('span');h.style.cssText=i%2?'display:none':'position:absolute;left:-99999px;top:-99999px';h.textContent=_b();document.body.appendChild(h);}
+  // MutationObserver — o'chsa qayta tiklash
+  try{var _o=new MutationObserver(function(){_ensure();});_o.observe(document.body,{childList:true,subtree:true});}catch(e){}
+  // zaxira tekshiruv
+  setInterval(_ensure,1500);
+  // window lock
+  try{Object.defineProperty(window,'_x94k7t9r5_sig',{value:_b(),writable:false,configurable:false});}catch(e){}
+  // console signature
+  try{console.log('%c'+_b(),'background:linear-gradient(90deg,#8b5cf6,#f472b6);color:#fff;padding:6px 14px;border-radius:8px;font-weight:700;font-size:13px');}catch(e){}
+})();
+</script>
+</body>
+</html>

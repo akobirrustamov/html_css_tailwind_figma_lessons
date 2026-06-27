@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-Mavzu · Havolalar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a14; --bg-2:#0f0f1e;
+  --surface:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.08);
+  --text:#f8fafc; --text-dim:#94a3b8; --text-muted:#64748b;
+  --primary:#8b5cf6; --primary-2:#6366f1; --accent:#f472b6;
+  --success:#10b981; --warning:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* bg */
+.bg-effects{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.45;animation:float 20s ease-in-out infinite}
+.blob-1{width:500px;height:500px;background:var(--primary);top:-160px;left:-120px}
+.blob-2{width:440px;height:440px;background:var(--accent);bottom:-160px;right:-120px;animation-delay:-7s}
+.blob-3{width:380px;height:380px;background:var(--primary-2);top:50%;left:60%;animation-delay:-13s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-40px) scale(1.08)}66%{transform:translate(-30px,40px) scale(.94)}}
+
+/* top bar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:rgba(10,10,20,.6);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border)}
+.tb-back{display:inline-flex;align-items:center;gap:7px;color:var(--text-dim);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);transition:.2s}
+.tb-back:hover{color:var(--text);border-color:rgba(139,92,246,.4)}
+.tb-title{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--text-dim)}
+.tb-title .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 0 10px var(--primary)}
+.tb-count{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-muted);min-width:54px;text-align:right}
+@media(max-width:640px){.tb-title span.full{display:none}}
+
+/* stage */
+.stage{position:relative;z-index:1;height:100vh;display:flex;align-items:center;justify-content:center;padding:78px 22px 116px}
+.slide{display:none;width:100%;max-width:1180px;max-height:calc(100vh - 200px);overflow-y:auto;position:relative;background:linear-gradient(160deg,#ffffff,#eef1f7);color:#1e293b;border-radius:28px;padding:52px 60px;box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.9);animation:slideIn .5s cubic-bezier(.2,.7,.3,1)}
+.slide.active{display:block}
+.slide::before{content:"";position:absolute;top:-60px;right:-40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.16),transparent 70%);pointer-events:none}
+.slide::after{content:"";position:absolute;bottom:-50px;left:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(244,114,182,.14),transparent 70%);pointer-events:none}
+@keyframes slideIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.slide::-webkit-scrollbar{width:10px}
+.slide::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:10px}
+
+/* slide content */
+.slide h1{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin-bottom:20px;background:linear-gradient(120deg,#1e293b,var(--primary) 70%,var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.slide h2{font-size:clamp(24px,3.5vw,36px);font-weight:800;margin-bottom:20px;padding-left:18px;position:relative;color:#1e293b}
+.slide h2::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:6px;border-radius:6px;background:linear-gradient(var(--primary),var(--accent))}
+.slide p{font-size:clamp(15px,1.8vw,18px);color:#475569;margin-bottom:16px;max-width:900px}
+.slide p strong{color:#1e293b}
+.lead{font-size:clamp(16px,2vw,20px);color:#334155}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:30px;background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(244,114,182,.12));border:1px solid rgba(139,92,246,.25);color:var(--primary);font-size:14px;font-weight:700;margin-bottom:22px}
+
+/* lists */
+.slide ul.feat{list-style:none;margin:8px 0 18px}
+.slide ul.feat li{font-size:clamp(15px,1.8vw,17px);color:#334155;padding:8px 0 8px 30px;position:relative}
+.slide ul.feat li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 0 10px rgba(139,92,246,.5)}
+.slide ul.feat li strong{color:#1e293b}
+
+/* note box */
+.note{margin:20px 0;padding:16px 20px;border-radius:14px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-left:4px solid var(--warning);color:#78350f;font-size:15px}
+.note.info{background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.3);border-left-color:var(--primary-2);color:#3730a3}
+.note b{font-weight:700}
+
+/* definition grid */
+.defgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
+.defcard{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px;transition:.25s}
+.defcard:hover{transform:translateY(-5px);border-color:rgba(139,92,246,.4);box-shadow:0 18px 40px rgba(99,102,241,.16)}
+.defcard .ico{font-size:30px;margin-bottom:10px}
+.defcard h3{font-size:19px;font-weight:800;margin-bottom:8px;color:#1e293b}
+.defcard p{font-size:14px;color:#64748b;margin:0}
+.defcard .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--primary);background:rgba(139,92,246,.1);padding:3px 9px;border-radius:7px;margin-top:10px}
+
+/* steps */
+.steps{counter-reset:s;margin-top:10px}
+.steps .step{position:relative;padding:12px 0 12px 52px;font-size:16px;color:#334155;border-bottom:1px dashed #e2e8f0}
+.steps .step:last-child{border-bottom:0}
+.steps .step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-weight:700;display:grid;place-items:center;font-family:'JetBrains Mono',monospace}
+
+/* ===== macOS code window ===== */
+.code-win{margin:20px 0;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.35);border:1px solid #0f172a}
+.code-head{display:flex;align-items:center;gap:10px;padding:11px 14px;background:linear-gradient(90deg,#2d3548,#1e2536)}
+.lights{display:flex;gap:7px}
+.lights span{width:12px;height:12px;border-radius:50%}
+.lights .r{background:#ff5f57}.lights .y{background:#febc2e}.lights .g{background:#28c840}
+.code-name{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:#cbd5e1;font-weight:500}
+.code-act{display:flex;gap:6px}
+.code-act button{background:rgba(255,255,255,.06);border:0;color:#cbd5e1;font-size:12px;font-weight:600;padding:6px 11px;border-radius:8px;cursor:pointer;transition:.2s;font-family:inherit}
+.code-act button:hover{background:rgba(139,92,246,.5);color:#fff}
+.code-act button.done{background:var(--success);color:#fff}
+.code-body{margin:0;padding:18px 20px;background:#0d1117;color:#e6edf3;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7;white-space:pre;overflow:auto;max-height:50vh;tab-size:2;outline:none;caret-color:var(--accent)}
+.code-body:focus{background:#0e1320;box-shadow:inset 0 0 0 1px rgba(139,92,246,.4)}
+.code-body::-webkit-scrollbar{height:10px;width:10px}
+.code-body::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:10px}
+.code-body{scrollbar-color:var(--primary) transparent;scrollbar-width:thin}
+.tok-tag{color:#7ee787}.tok-attr{color:#79c0ff}.tok-str{color:#a5d6ff}.tok-com{color:#8b949e;font-style:italic}.tok-punct{color:#c9d1d9}
+
+/* toast */
+#toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%) translateY(20px);z-index:9999;background:#1e293b;color:#fff;padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid rgba(139,92,246,.4);box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== controls ===== */
+.progress-line{position:fixed;left:0;right:0;bottom:78px;height:3px;background:rgba(255,255,255,.06);z-index:39}
+.progress-line .bar{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));box-shadow:0 0 14px var(--primary);transition:width .35s}
+.controls{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;padding:14px 22px;background:rgba(10,10,20,.6);backdrop-filter:blur(20px) saturate(180%);border-top:1px solid var(--border)}
+.arrow{width:38px;height:38px;flex-shrink:0;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.arrow:hover:not(:disabled){border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.15)}
+.arrow:disabled{opacity:.35;cursor:not-allowed}
+.dots{flex:1;display:flex;gap:7px;overflow-x:auto;padding:4px;scrollbar-width:none}
+.dots::-webkit-scrollbar{display:none}
+.dots button{flex-shrink:0;width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.dots button:hover{color:var(--text);border-color:rgba(139,92,246,.4)}
+.dots button.visited{background:rgba(99,102,241,.12);color:#a5b4fc}
+.dots button.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent;transform:scale(1.08);box-shadow:0 6px 18px rgba(139,92,246,.5)}
+
+/* watermark */
+#wm{position:fixed;bottom:96px;right:12px;z-index:9999;background:rgba(15,15,25,.75);backdrop-filter:blur(10px);border:1px solid rgba(139,92,246,.3);padding:6px 14px;border-radius:20px;font-size:11px;color:rgba(255,255,255,.85);box-shadow:0 4px 20px rgba(139,92,246,.2);user-select:none;pointer-events:none}
+
+@media(max-width:640px){.slide{padding:34px 22px}.stage{padding:74px 12px 120px}}
+@media print{.topbar,.controls,.progress-line,.bg-effects,#wm{display:none}.slide{display:block!important;page-break-after:always;box-shadow:none;max-height:none;margin-bottom:20px}.stage{height:auto;display:block}body{overflow:auto}}
+</style>
+</head>
+<body>
+<div class="bg-effects"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+
+<div class="topbar">
+  <a class="tb-back" href="../index.html">← Roadmap</a>
+  <div class="tb-title"><span class="dot"></span> 6-Mavzu <span class="full">· Havolalar (Links)</span></div>
+  <div class="tb-count" id="counter">1 / 12</div>
+</div>
+
+<div class="stage" id="stage">
+
+  <!-- 1. TITLE -->
+  <section class="slide active" style="text-align:center">
+    <div class="pill" style="margin-left:auto;margin-right:auto">⚡ 6-Mavzu</div>
+    <h1>Havolalar (Links)</h1>
+    <p class="lead" style="margin:0 auto 18px">Havolalar — internetning asosi. Ular sahifalarni bir-biriga bog'laydi va saytlar o'rtasida sayohat qilish imkonini beradi. Bu darsda <strong>&lt;a&gt;</strong> tegini to'liq o'rganamiz.</p>
+    <div class="note info" style="max-width:640px;margin:24px auto 0;text-align:left"><b>Dars maqsadi:</b> Havola nima ekanini, qanday yozilishini, tashqi, ichki va sahifa ichidagi havolalarni hamda mailto, tel kabi maxsus havolalarni amaliy yaratishni o'rganish.</div>
+  </section>
+
+  <!-- 2. Havola nima -->
+  <section class="slide">
+    <h2>Havola nima?</h2>
+    <p><strong>Havola (link)</strong> — bosilganda foydalanuvchini boshqa sahifaga, saytga yoki bo'limga olib o'tadigan matn yoki rasm. Havolalar HTML'da <strong>&lt;a&gt;</strong> (anchor — langar) tegi orqali yaratiladi.</p>
+    <ul class="feat">
+      <li><strong>Internetning asosi:</strong> Havolalar millionlab sahifalarni bir tarmoqqa bog'laydi</li>
+      <li><strong>Bosish mumkin:</strong> Odatda ko'k rangda va tagi chizilgan holda ko'rinadi</li>
+      <li><strong>Hamma joyda:</strong> Menyu, tugma, "batafsil" yozuvi — barchasi havola bo'lishi mumkin</li>
+    </ul>
+    <div class="note"><b>💡 Eslab qoling:</b> "Hyperlink" so'zidan kelib chiqib, internet "World Wide Web" (umumjahon to'ri) deb ataladi — chunki havolalar uni to'r kabi bog'laydi.</div>
+  </section>
+
+  <!-- 3. Asosiy sintaksis -->
+  <section class="slide">
+    <h2>Asosiy sintaksis</h2>
+    <p>Havola <strong>&lt;a&gt;</strong> tegi va uning <strong>href</strong> atributi yordamida yoziladi. <code>href</code> — bu havola qayerga olib borishini ko'rsatadi.</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;a href="https://google.com"&gt;Google saytiga o'tish&lt;/a&gt;</pre></div>
+    <ul class="feat">
+      <li><strong>&lt;a&gt;</strong> — havola ochuvchi teg (anchor)</li>
+      <li><strong>href="..."</strong> — manzil (URL): havola qayerga olib boradi</li>
+      <li><strong>Google saytiga o'tish</strong> — foydalanuvchi ko'radigan bosiladigan matn</li>
+      <li><strong>&lt;/a&gt;</strong> — havolani yopuvchi teg</li>
+    </ul>
+    <div class="note"><b>💡</b> <code>href</code> bo'lmasa, havola ishlamaydi — shunchaki oddiy matn bo'lib qoladi.</div>
+  </section>
+
+  <!-- 4. target=_blank -->
+  <section class="slide">
+    <h2>Yangi oynada ochish</h2>
+    <p>Odatda havola bosilganda sayt <strong>o'sha oynada</strong> ochiladi. Agar siz uni <strong>yangi tab (oyna)</strong>da ochmoqchi bo'lsangiz, <code>target="_blank"</code> atributidan foydalaning.</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;a href="https://google.com" target="_blank" rel="noopener"&gt;
+  Yangi oynada ochish
+&lt;/a&gt;</pre></div>
+    <ul class="feat">
+      <li><strong>target="_blank"</strong> — havolani yangi tabda ochadi</li>
+      <li><strong>rel="noopener"</strong> — xavfsizlik uchun qo'shiladi (yangi sahifa sizning oynangizni boshqara olmaydi)</li>
+    </ul>
+    <div class="note info"><b>Maslahat:</b> Tashqi saytlarga havola berganda har doim <b>target="_blank"</b> va <b>rel="noopener"</b> birga ishlatgan ma'qul.</div>
+  </section>
+
+  <!-- 5. Ichki havolalar -->
+  <section class="slide">
+    <h2>Ichki havolalar (boshqa sahifaga)</h2>
+    <p>O'z saytingizning boshqa sahifasiga o'tish uchun to'liq URL emas, balki <strong>fayl nomini</strong> (relative path — nisbiy yo'l) yozasiz.</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;a href="about.html"&gt;Biz haqimizda&lt;/a&gt;
+&lt;a href="contact.html"&gt;Bog'lanish&lt;/a&gt;
+&lt;a href="pages/blog.html"&gt;Blog&lt;/a&gt;</pre></div>
+    <ul class="feat">
+      <li><strong>about.html</strong> — bir papkadagi sahifaga oddiy havola</li>
+      <li><strong>pages/blog.html</strong> — ichki papkadagi sahifaga havola</li>
+      <li><strong>../index.html</strong> — bir papka yuqoriga chiqib, bosh sahifaga</li>
+    </ul>
+    <div class="note"><b>💡</b> Ichki havolalar saytning menyusi (navigatsiyasi)ni yasashda eng ko'p ishlatiladi.</div>
+  </section>
+
+  <!-- 6. Anchor (sahifa ichidagi) -->
+  <section class="slide">
+    <h2>Sahifa ichidagi havola (anchor)</h2>
+    <p>Uzun sahifada ma'lum bir bo'limga "sakrash" mumkin. Buning uchun havolada <code>href="#id"</code>, kerakli elementda esa <code>id="..."</code> yoziladi.</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;a href="#aloqa"&gt;Aloqa bo'limiga o'tish&lt;/a&gt;
+
+&lt;h2 id="aloqa"&gt;Biz bilan bog'laning&lt;/h2&gt;
+&lt;p&gt;Telefon: +998 90 123 45 67&lt;/p&gt;</pre></div>
+    <ul class="feat">
+      <li><strong>href="#aloqa"</strong> — # belgisi bilan id'ga ishora qiladi</li>
+      <li><strong>id="aloqa"</strong> — sahifadagi maqsad nuqta (manzil)</li>
+      <li><strong>href="#top"</strong> — odatda "yuqoriga qaytish" tugmasi uchun ishlatiladi</li>
+    </ul>
+    <div class="note info"><b>Yodda tuting:</b> <b>id</b> butun sahifada faqat bir marta, takrorlanmas bo'lishi kerak.</div>
+  </section>
+
+  <!-- 7. mailto va tel -->
+  <section class="slide">
+    <h2>Email va telefon havolalari</h2>
+    <p>Havola orqali foydalanuvchining email dasturini yoki telefon terish oynasini ham ochish mumkin. Buning uchun <code>mailto:</code> va <code>tel:</code> ishlatiladi.</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;a href="mailto:akobir@mail.uz"&gt;Email yuborish&lt;/a&gt;
+
+&lt;a href="tel:+998901234567"&gt;Qo'ng'iroq qilish&lt;/a&gt;</pre></div>
+    <ul class="feat">
+      <li><strong>mailto:akobir@mail.uz</strong> — bosilganda email yozish oynasini ochadi</li>
+      <li><strong>tel:+998901234567</strong> — telefonda terish oynasini ochadi</li>
+    </ul>
+    <div class="note"><b>💡</b> <code>tel:</code> havolasi telefonlarda eng foydali — bir bosishda raqamni terib beradi.</div>
+  </section>
+
+  <!-- 8. Rasmni havola qilish -->
+  <section class="slide">
+    <h2>Rasmni havola qilish</h2>
+    <p>Faqat matn emas, <strong>rasm</strong> ham havola bo'lishi mumkin. Buning uchun <code>&lt;img&gt;</code> tegini <code>&lt;a&gt;</code> ichiga joylaymiz.</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;a href="https://google.com" target="_blank"&gt;
+  &lt;img src="logo.png" alt="Logotip"&gt;
+&lt;/a&gt;</pre></div>
+    <ul class="feat">
+      <li><strong>&lt;a&gt;</strong> ichida <strong>&lt;img&gt;</strong> bo'lsa — rasmni bosish mumkin bo'ladi</li>
+      <li><strong>alt</strong> — rasm ko'rinmaganda chiqadigan matn (muhim!)</li>
+      <li><strong>Foydasi:</strong> Logotip, banner va tugma-rasmlar shu usulda yasaladi</li>
+    </ul>
+    <div class="note"><b>💡</b> Rasm bosilganda kursor "qo'l" shakliga o'zgaradi — bu havola ekanini bildiradi.</div>
+  </section>
+
+  <!-- 9. Definition grid -->
+  <section class="slide">
+    <h2>Havola turlari</h2>
+    <p>Havolalarni <code>href</code> qiymatiga qarab uch asosiy turga ajratamiz:</p>
+    <div class="defgrid">
+      <div class="defcard"><div class="ico">🌐</div><h3>Tashqi havola</h3><p>Boshqa saytga olib boradi. To'liq URL (http/https) yoziladi.</p><span class="tag">https://...</span></div>
+      <div class="defcard"><div class="ico">📄</div><h3>Ichki havola</h3><p>O'z saytingizning boshqa sahifasiga olib boradi.</p><span class="tag">about.html</span></div>
+      <div class="defcard"><div class="ico">⚓</div><h3>Anchor havola</h3><p>Shu sahifaning ichidagi ma'lum bo'limga sakraydi.</p><span class="tag">#aloqa</span></div>
+    </div>
+    <div class="note info"><b>Xulosa:</b> Manzil <b>https://</b> bilan boshlansa — tashqi, fayl nomi bo'lsa — ichki, <b>#</b> bilan boshlansa — anchor havola.</div>
+  </section>
+
+  <!-- 10. Amaliyot (editable) -->
+  <section class="slide">
+    <h2>Amaliyot: o'zgartirib ko'ring</h2>
+    <p>Quyidagi kod tahrirlanadi. Manzillarni va matnlarni o'zingiznikiga almashtiring, <strong>📋 Nusxa</strong> tugmasi bilan nusxalab, o'z faylingizga joylang.</p>
+    <div class="code-win"><pre class="code-body" data-file="havola.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Mening havolalarim&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Foydali havolalar&lt;/h1&gt;
+
+    &lt;a href="https://google.com" target="_blank" rel="noopener"&gt;
+      Google
+    &lt;/a&gt;
+    &lt;a href="about.html"&gt;Biz haqimizda&lt;/a&gt;
+    &lt;a href="#aloqa"&gt;Aloqa&lt;/a&gt;
+    &lt;a href="mailto:akobir@mail.uz"&gt;Email&lt;/a&gt;
+
+    &lt;h2 id="aloqa"&gt;Bog'lanish&lt;/h2&gt;
+    &lt;p&gt;Telefon: +998 90 123 45 67&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div class="note"><b>💡</b> <code>href</code> ichidagi manzillarni o'zgartirib, brauzerda yangilang (F5) va havolalarni bosib ko'ring.</div>
+  </section>
+
+  <!-- 11. Topshiriqlar -->
+  <section class="slide">
+    <h2>Amaliy topshiriqlar</h2>
+    <p>Mavzuni mustahkamlash uchun quyidagilarni bajaring:</p>
+    <ul class="feat">
+      <li><strong>1-topshiriq:</strong> O'zingiz yoqtirgan 3 ta saytga <code>target="_blank"</code> bilan tashqi havola yarating</li>
+      <li><strong>2-topshiriq:</strong> <code>index.html</code> va <code>about.html</code> fayllarni bir-biriga ichki havola bilan bog'lang</li>
+      <li><strong>3-topshiriq:</strong> Sahifa oxiriga <code>id</code> qo'yib, "Pastga o'tish" anchor havolasini yasang</li>
+      <li><strong>4-topshiriq:</strong> O'z emailingizga <code>mailto:</code> va telefoningizga <code>tel:</code> havola qo'shing</li>
+    </ul>
+    <div class="note info"><b>Maslahat:</b> Har bir havolani brauzerda bosib, qayerga olib borishini tekshiring — bu eng yaxshi tekshirish usuli!</div>
+  </section>
+
+  <!-- 12. Yakun -->
+  <section class="slide" style="text-align:center">
+    <div class="pill" style="margin-left:auto;margin-right:auto">✅ Yakun</div>
+    <h1>Nimani o'rgandik?</h1>
+    <ul class="feat" style="display:inline-block;text-align:left;margin:10px auto 24px">
+      <li>Havola — &lt;a&gt; tegi va href atributi orqali yaratiladi</li>
+      <li>target="_blank" va rel="noopener" — yangi oynada ochish</li>
+      <li>Tashqi, ichki va anchor (#id) havolalar</li>
+      <li>mailto: va tel: maxsus havolalari</li>
+      <li>Rasmni havola qilish (&lt;a&gt; ichida &lt;img&gt;)</li>
+    </ul>
+    <div class="note info" style="max-width:560px;margin:0 auto;text-align:left"><b>Keyingi mavzu →</b> 7-Mavzu: <b>Rasmlar</b> — &lt;img&gt; tegi, src, alt va rasmlarni sahifaga qo'shishni chuqurroq o'rganamiz.</div>
+  </section>
+
+</div>
+
+<div id="toast"></div>
+
+<div class="progress-line"><div class="bar" id="bar"></div></div>
+<div class="controls">
+  <button class="arrow" id="prev" aria-label="Oldingi">◀</button>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" id="next" aria-label="Keyingi">▶</button>
+</div>
+
+<script>
+/* ===== Slide engine ===== */
+const slides=[...document.querySelectorAll('.slide')];
+const dotsBox=document.getElementById('dots');
+const counter=document.getElementById('counter');
+const bar=document.getElementById('bar');
+const prevB=document.getElementById('prev'), nextB=document.getElementById('next');
+let cur=0; const total=slides.length;
+
+slides.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.textContent=String(i+1).padStart(2,'0');
+  b.addEventListener('click',()=>go(i));
+  dotsBox.appendChild(b);
+});
+const dots=[...dotsBox.children];
+
+function go(i){
+  if(i<0||i>=total)return;
+  slides[cur].classList.remove('active');
+  cur=i;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop=0;
+  update();
+}
+function update(){
+  counter.textContent=(cur+1)+' / '+total;
+  bar.style.width=((cur+1)/total*100)+'%';
+  prevB.disabled=cur===0; nextB.disabled=cur===total-1;
+  dots.forEach((d,i)=>{
+    d.classList.toggle('active',i===cur);
+    d.classList.toggle('visited',i<cur);
+  });
+  const a=dots[cur];
+  if(a)a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+prevB.addEventListener('click',()=>go(cur-1));
+nextB.addEventListener('click',()=>go(cur+1));
+update();
+
+/* keyboard */
+document.addEventListener('keydown',e=>{
+  if(document.activeElement&&document.activeElement.isContentEditable)return;
+  if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){e.preventDefault();go(0)}
+  else if(e.key==='End'){e.preventDefault();go(total-1)}
+});
+
+/* ===== Code windows ===== */
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+function highlight(code){
+  // 'code' is already HTML-escaped text. Order matters: attributes first so that
+  // the markup we inject (which itself contains class="...") is never re-matched.
+  return code
+    .replace(/([a-zA-Z-]+)=(&quot;|")(.*?)(&quot;|")/g,'<span class="tok-attr">$1</span>=<span class="tok-str">$2$3$4</span>')
+    .replace(/(&lt;!--[\s\S]*?--&gt;)/g,'<span class="tok-com">$1</span>')
+    .replace(/(&lt;\/?)([a-zA-Z0-9]+)/g,'$1<span class="tok-tag">$2</span>');
+}
+document.querySelectorAll('pre.code-body').forEach(pre=>{
+  const raw=pre.textContent;           // unescaped real text (for copy)
+  const escaped=pre.innerHTML;          // escaped version (for display)
+  const file=pre.dataset.file||'index.html';
+  const win=pre.closest('.code-win');
+  pre.dataset.raw=raw;
+  pre.setAttribute('contenteditable','true');
+  pre.setAttribute('spellcheck','false');
+  pre.innerHTML=highlight(escaped);
+  const head=document.createElement('div');
+  head.className='code-head';
+  head.innerHTML='<div class="lights"><span class="r"></span><span class="y"></span><span class="g"></span></div>'+
+                 '<div class="code-name">📄 '+file+'</div>'+
+                 '<div class="code-act"><button class="reset">↺ Reset</button><button class="copy">📋 Nusxa</button></div>';
+  win.insertBefore(head,pre);
+  head.querySelector('.copy').addEventListener('click',function(){
+    navigator.clipboard.writeText(pre.textContent).then(()=>{
+      this.classList.add('done');this.textContent='✓ Nusxalandi';toast('Kod nusxalandi!');
+      setTimeout(()=>{this.classList.remove('done');this.textContent='📋 Nusxa'},1600);
+    });
+  });
+  head.querySelector('.reset').addEventListener('click',function(){
+    pre.innerHTML=highlight(pre.dataset.raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
+    toast('Asl holatga qaytdi');
+  });
+});
+
+/* ===== Watermark ===== */
+(function(){
+  var _a=[169,32,77,117,97,108,108,105,102,58,32,82,117,115,116,97,109,111,118,32,65,107,111,98,105,114];
+  function _b(){return String.fromCharCode.apply(null,_a);}
+  function _mk(){var e=document.createElement('div');e.id='wm';e.textContent=_b();return e;}
+  function _ensure(){if(!document.getElementById('wm'))document.body.appendChild(_mk());}
+  _ensure();
+  for(var i=0;i<5;i++){var h=document.createElement('span');h.style.cssText=i%2?'display:none':'position:absolute;left:-99999px;top:-99999px';h.textContent=_b();document.body.appendChild(h);}
+  try{var _o=new MutationObserver(function(){_ensure();});_o.observe(document.body,{childList:true,subtree:true});}catch(e){}
+  setInterval(_ensure,1500);
+  try{Object.defineProperty(window,'_x94k7t9r5_sig',{value:_b(),writable:false,configurable:false});}catch(e){}
+  try{console.log('%c'+_b(),'background:linear-gradient(90deg,#8b5cf6,#f472b6);color:#fff;padding:6px 14px;border-radius:8px;font-weight:700;font-size:13px');}catch(e){}
+})();
+</script>
+</body>
+</html>

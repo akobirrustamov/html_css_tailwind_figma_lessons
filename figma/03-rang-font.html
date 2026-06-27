@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3-Mavzu · Rang va tipografiya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a14; --bg-2:#0f0f1e;
+  --surface:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.08);
+  --text:#f8fafc; --text-dim:#94a3b8; --text-muted:#64748b;
+  --primary:#8b5cf6; --primary-2:#6366f1; --accent:#f472b6;
+  --success:#10b981; --warning:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+.bg-effects{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.45;animation:float 20s ease-in-out infinite}
+.blob-1{width:500px;height:500px;background:var(--primary);top:-160px;left:-120px}
+.blob-2{width:440px;height:440px;background:var(--accent);bottom:-160px;right:-120px;animation-delay:-7s}
+.blob-3{width:380px;height:380px;background:var(--primary-2);top:50%;left:60%;animation-delay:-13s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-40px) scale(1.08)}66%{transform:translate(-30px,40px) scale(.94)}}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:rgba(10,10,20,.6);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border)}
+.tb-back{display:inline-flex;align-items:center;gap:7px;color:var(--text-dim);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);transition:.2s}
+.tb-back:hover{color:var(--text);border-color:rgba(139,92,246,.4)}
+.tb-title{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--text-dim)}
+.tb-title .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 0 10px var(--primary)}
+.tb-count{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-muted);min-width:54px;text-align:right}
+@media(max-width:640px){.tb-title span.full{display:none}}
+.stage{position:relative;z-index:1;height:100vh;display:flex;align-items:center;justify-content:center;padding:78px 22px 116px}
+.slide{display:none;width:100%;max-width:1180px;max-height:calc(100vh - 200px);overflow-y:auto;position:relative;background:linear-gradient(160deg,#ffffff,#eef1f7);color:#1e293b;border-radius:28px;padding:52px 60px;box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.9);animation:slideIn .5s cubic-bezier(.2,.7,.3,1)}
+.slide.active{display:block}
+.slide::before{content:"";position:absolute;top:-60px;right:-40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.16),transparent 70%);pointer-events:none}
+.slide::after{content:"";position:absolute;bottom:-50px;left:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(244,114,182,.14),transparent 70%);pointer-events:none}
+@keyframes slideIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.slide::-webkit-scrollbar{width:10px}
+.slide::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:10px}
+.slide h1{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin-bottom:20px;background:linear-gradient(120deg,#1e293b,var(--primary) 70%,var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.slide h2{font-size:clamp(24px,3.5vw,36px);font-weight:800;margin-bottom:20px;padding-left:18px;position:relative;color:#1e293b}
+.slide h2::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:6px;border-radius:6px;background:linear-gradient(var(--primary),var(--accent))}
+.slide p{font-size:clamp(15px,1.8vw,18px);color:#475569;margin-bottom:16px;max-width:900px}
+.slide p strong{color:#1e293b}
+.lead{font-size:clamp(16px,2vw,20px);color:#334155}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:30px;background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(244,114,182,.12));border:1px solid rgba(139,92,246,.25);color:var(--primary);font-size:14px;font-weight:700;margin-bottom:22px}
+.slide ul.feat{list-style:none;margin:8px 0 18px}
+.slide ul.feat li{font-size:clamp(15px,1.8vw,17px);color:#334155;padding:8px 0 8px 30px;position:relative}
+.slide ul.feat li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 0 10px rgba(139,92,246,.5)}
+.slide ul.feat li strong{color:#1e293b}
+.note{margin:20px 0;padding:16px 20px;border-radius:14px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-left:4px solid var(--warning);color:#78350f;font-size:15px}
+.note.info{background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.3);border-left-color:var(--primary-2);color:#3730a3}
+.note b{font-weight:700}
+.defgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
+.defcard{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px;transition:.25s}
+.defcard:hover{transform:translateY(-5px);border-color:rgba(139,92,246,.4);box-shadow:0 18px 40px rgba(99,102,241,.16)}
+.defcard .ico{font-size:30px;margin-bottom:10px}
+.defcard h3{font-size:19px;font-weight:800;margin-bottom:8px;color:#1e293b}
+.defcard p{font-size:14px;color:#64748b;margin:0}
+.defcard .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--primary);background:rgba(139,92,246,.1);padding:3px 9px;border-radius:7px;margin-top:10px}
+.steps{counter-reset:s;margin-top:10px}
+.steps .step{position:relative;padding:12px 0 12px 52px;font-size:16px;color:#334155;border-bottom:1px dashed #e2e8f0}
+.steps .step:last-child{border-bottom:0}
+.steps .step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-weight:700;display:grid;place-items:center;font-family:'JetBrains Mono',monospace}
+.code-win{margin:20px 0;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.35);border:1px solid #0f172a}
+.code-head{display:flex;align-items:center;gap:10px;padding:11px 14px;background:linear-gradient(90deg,#2d3548,#1e2536)}
+.lights{display:flex;gap:7px}
+.lights span{width:12px;height:12px;border-radius:50%}
+.lights .r{background:#ff5f57}.lights .y{background:#febc2e}.lights .g{background:#28c840}
+.code-name{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:#cbd5e1;font-weight:500}
+.code-act{display:flex;gap:6px}
+.code-act button{background:rgba(255,255,255,.06);border:0;color:#cbd5e1;font-size:12px;font-weight:600;padding:6px 11px;border-radius:8px;cursor:pointer;transition:.2s;font-family:inherit}
+.code-act button:hover{background:rgba(139,92,246,.5);color:#fff}
+.code-act button.done{background:var(--success);color:#fff}
+.code-body{margin:0;padding:18px 20px;background:#0d1117;color:#e6edf3;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7;white-space:pre;overflow:auto;max-height:50vh;tab-size:2;outline:none;caret-color:var(--accent)}
+.code-body:focus{background:#0e1320;box-shadow:inset 0 0 0 1px rgba(139,92,246,.4)}
+.code-body::-webkit-scrollbar{height:10px;width:10px}
+.code-body::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:10px}
+.code-body{scrollbar-color:var(--primary) transparent;scrollbar-width:thin}
+.tok-tag{color:#7ee787}.tok-attr{color:#79c0ff}.tok-str{color:#a5d6ff}.tok-com{color:#8b949e;font-style:italic}.tok-punct{color:#c9d1d9}
+.fig-window{margin:20px 0;border-radius:14px;overflow:hidden;border:1px solid #d4d9e2;box-shadow:0 24px 60px rgba(15,23,42,.22);font-size:12px;background:#fff}
+.fig-topbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#2c2c2c;color:#fff}
+.fig-tool{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#cfcfcf;background:transparent;font-size:14px}
+.fig-tool.active{background:#0d99ff;color:#fff}
+.fig-topbar .ttl{margin-left:auto;color:#9aa0a6;font-size:11px;font-weight:500}
+.fig-logo{width:18px;height:26px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px;margin-right:4px}
+.fig-body{display:grid;grid-template-columns:165px 1fr 205px;background:#fff;min-height:250px}
+.fig-side{background:#fafafa;padding:10px 9px;position:relative}
+.fig-left{border-right:1px solid #ececec}
+.fig-right{border-left:1px solid #ececec}
+.fig-panel-h{font-size:10px;font-weight:700;color:#444;text-transform:uppercase;letter-spacing:.05em;margin:8px 2px 7px}
+.fig-panel-h:first-child{margin-top:0}
+.fig-layer{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:6px;color:#333;font-weight:500}
+.fig-layer.sel{background:#e5f1ff;color:#0d99ff}
+.fig-layer .ic{font-size:12px;width:14px;text-align:center;opacity:.85}
+.fig-layer.ind{margin-left:14px}
+.fig-canvas{background:#f0f0f0;position:relative;display:grid;place-items:center;padding:24px;background-image:radial-gradient(#dcdcdc 1px,transparent 1px);background-size:16px 16px}
+.fig-prop-row{display:flex;justify-content:space-between;align-items:center;padding:6px 2px;font-family:'JetBrains Mono',monospace;color:#333;border-bottom:1px solid #f0f0f0;font-size:11px}
+.fig-prop-row .k{color:#999;font-weight:500}
+.fig-prop-row .v{color:#222;font-weight:600}
+.fig-swatch{display:inline-flex;align-items:center;gap:6px}
+.fig-swatch .box{width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.15)}
+.fig-badge{position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:11px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(139,92,246,.5);z-index:3;font-family:'JetBrains Mono',monospace}
+.fig-canvas .fig-badge{background:var(--accent)}
+.fig-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 18px}
+.fig-legend .li{display:flex;align-items:center;gap:10px;font-size:14px;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px}
+.fig-legend .n{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;font-family:'JetBrains Mono',monospace}
+.fig-center{display:flex;justify-content:center;margin:18px 0}
+.design-preview{display:flex;justify-content:center;margin:20px 0}
+@media(max-width:680px){.fig-body{grid-template-columns:120px 1fr;}.fig-right{display:none}}
+#toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%) translateY(20px);z-index:9999;background:#1e293b;color:#fff;padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid rgba(139,92,246,.4);box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.progress-line{position:fixed;left:0;right:0;bottom:78px;height:3px;background:rgba(255,255,255,.06);z-index:39}
+.progress-line .bar{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));box-shadow:0 0 14px var(--primary);transition:width .35s}
+.controls{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;padding:14px 22px;background:rgba(10,10,20,.6);backdrop-filter:blur(20px) saturate(180%);border-top:1px solid var(--border)}
+.arrow{width:38px;height:38px;flex-shrink:0;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.arrow:hover:not(:disabled){border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.15)}
+.arrow:disabled{opacity:.35;cursor:not-allowed}
+.dots{flex:1;display:flex;gap:7px;overflow-x:auto;padding:4px;scrollbar-width:none}
+.dots::-webkit-scrollbar{display:none}
+.dots button{flex-shrink:0;width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.dots button:hover{color:var(--text);border-color:rgba(139,92,246,.4)}
+.dots button.visited{background:rgba(99,102,241,.12);color:#a5b4fc}
+.dots button.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent;transform:scale(1.08);box-shadow:0 6px 18px rgba(139,92,246,.5)}
+#wm{position:fixed;bottom:96px;right:12px;z-index:9999;background:rgba(15,15,25,.75);backdrop-filter:blur(10px);border:1px solid rgba(139,92,246,.3);padding:6px 14px;border-radius:20px;font-size:11px;color:rgba(255,255,255,.85);box-shadow:0 4px 20px rgba(139,92,246,.2);user-select:none;pointer-events:none}
+@media(max-width:640px){.slide{padding:34px 22px}.stage{padding:74px 12px 120px}}
+@media print{.topbar,.controls,.progress-line,.bg-effects,#wm{display:none}.slide{display:block!important;page-break-after:always;box-shadow:none;max-height:none;margin-bottom:20px}.stage{height:auto;display:block}body{overflow:auto}}
+</style>
+</head>
+<body>
+<div class="bg-effects"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+
+<div class="topbar">
+  <a class="tb-back" href="../index.html">← Roadmap</a>
+  <div class="tb-title"><span class="dot"></span> 3-Mavzu <span class="full">· Rang va tipografiya</span></div>
+  <div class="tb-count" id="counter">1 / 10</div>
+</div>
+
+<div class="stage" id="stage">
+
+<!-- ═══════════════════════════════ SLIDE 1 ══════════════════════════════ -->
+<section class="slide active" style="text-align:center">
+  <div class="pill">🎨 3-Mavzu</div>
+  <h1>Rang va tipografiya</h1>
+  <p class="lead" style="max-width:700px;margin:0 auto 28px">Figma Inspect panelidan <strong>rang (color)</strong> va <strong>matn (typography)</strong> qiymatlarini CSS ga aylantirishni o'rganamiz.</p>
+
+  <div class="defgrid" style="max-width:720px;margin:0 auto 28px">
+    <div class="defcard" style="text-align:left">
+      <div class="ico">🎨</div>
+      <h3>Ranglar</h3>
+      <p>HEX, RGB, RGBA, HSL formatlarini o'qish va CSS da ishlatish</p>
+    </div>
+    <div class="defcard" style="text-align:left">
+      <div class="ico">🔤</div>
+      <h3>Tipografiya</h3>
+      <p>font-size, font-weight, line-height, letter-spacing ni Figmadan CSS ga ko'chirish</p>
+    </div>
+    <div class="defcard" style="text-align:left">
+      <div class="ico">🔗</div>
+      <h3>Google Fonts</h3>
+      <p>Figmadagi shriftni veb-saytga ulash: Inter va boshqa fontlar</p>
+    </div>
+  </div>
+
+  <div class="note info" style="max-width:680px;margin:0 auto;text-align:left"><b>Dars maqsadi:</b> Figma dizaynidagi har qanday rang yoki matn elementini ko'rib, uning CSS kodini yozish ko'nikmasi. Dars oxirida siz Figmadan CSS ga rangni "tarjima" qila olasiz.</div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 2 ══════════════════════════════ -->
+<section class="slide">
+  <h2>Figmada rang qayerda?</h2>
+  <p>Figmada elementni tanlasangiz, o'ng panelning <strong>Inspect</strong> yorlig'ida <strong>Fill</strong> bo'limi paydo bo'ladi — rangning HEX va RGBA qiymati shu yerda.</p>
+
+  <div class="fig-window">
+    <div class="fig-topbar">
+      <div class="fig-logo">F</div>
+      <div class="fig-tool">▸</div>
+      <div class="fig-tool active">⬚</div>
+      <div class="fig-tool">T</div>
+      <div class="fig-tool">✏</div>
+      <div class="ttl">rang-misol.fig</div>
+    </div>
+    <div class="fig-body">
+      <div class="fig-side fig-left">
+        <div class="fig-panel-h">Layers</div>
+        <div class="fig-layer"><span class="ic">▤</span> Frame 1</div>
+        <div class="fig-layer sel ind"><span class="ic">⬚</span> Rectangle</div>
+      </div>
+      <div class="fig-canvas">
+        <div style="position:relative;outline:2px solid #0d99ff;outline-offset:3px;border-radius:10px">
+          <div style="width:160px;height:100px;background:#8b5cf6;border-radius:10px;box-shadow:0 8px 24px rgba(139,92,246,.4)"></div>
+          <div style="position:absolute;right:-6px;bottom:-6px;width:8px;height:8px;background:#fff;border:1.5px solid #0d99ff;border-radius:1px"></div>
+        </div>
+        <div style="position:absolute;top:8px;left:8px;background:#0d99ff;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono',monospace">W: 160  H: 100</div>
+      </div>
+      <div class="fig-side fig-right">
+        <div class="fig-inspect-tab" style="display:flex;border-bottom:1px solid #ececec;background:#fff;margin:-10px -9px 8px">
+          <span style="padding:8px 14px;font-size:12px;font-weight:600;color:#0d99ff;border-bottom:2px solid #0d99ff">Inspect</span>
+          <span style="padding:8px 14px;font-size:12px;font-weight:600;color:#999">Design</span>
+        </div>
+        <div class="fig-panel-h" style="margin-top:4px">Fill</div>
+        <div class="fig-prop-row">
+          <span class="k">Rang</span>
+          <span class="v fig-swatch"><span class="box" style="background:#8b5cf6"></span>#8B5CF6</span>
+        </div>
+        <div class="fig-prop-row">
+          <span class="k">RGBA</span>
+          <span class="v" style="font-size:10px">rgba(139, 92, 246, 1)</span>
+        </div>
+        <div class="fig-prop-row">
+          <span class="k">Opacity</span>
+          <span class="v">100%</span>
+        </div>
+        <div class="fig-panel-h">Size</div>
+        <div class="fig-prop-row">
+          <span class="k">W</span><span class="v">160</span>
+        </div>
+        <div class="fig-prop-row">
+          <span class="k">H</span><span class="v">100</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig-legend">
+    <div class="li"><div class="n">1</div> Fill bo'limida rangning <strong>HEX kodi</strong> ko'rinadi: <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace">#8B5CF6</code></div>
+    <div class="li"><div class="n">2</div> Bir qatorda <strong>RGBA formati</strong> ham bor: rgba(139, 92, 246, 1)</div>
+  </div>
+
+  <p><strong>Muhim:</strong> Figma rangni HEX va RGBA formatda ko'rsatadi. CSS da ikkala formatni ham ishlatish mumkin — natija bir xil bo'ladi.</p>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 3 ══════════════════════════════ -->
+<section class="slide">
+  <h2>Rang formatlari</h2>
+  <p>CSS da rangni bir necha formatda yozish mumkin. Figma ularning barchasiga mos keladigan qiymatlarni ko'rsatadi.</p>
+
+  <div class="defgrid">
+    <div class="defcard">
+      <div class="ico">🟣</div>
+      <h3>HEX</h3>
+      <p>6 xonali raqam — qizil, yashil va ko'k kanallar. Eng ko'p ishlatiladigan format, ixcham va o'qilishi oson.</p>
+      <div class="tag">#8B5CF6</div>
+    </div>
+    <div class="defcard">
+      <div class="ico">🔢</div>
+      <h3>RGB / RGBA</h3>
+      <p>Har bir kanal 0–255 oralig'ida raqam bilan beriladi. <strong>A (alpha)</strong> = shaffoflik: 0 to'liq shaffof, 1 butunlay qattiq.</p>
+      <div class="tag">rgba(139, 92, 246, 1)</div>
+    </div>
+    <div class="defcard">
+      <div class="ico">🌈</div>
+      <h3>HSL</h3>
+      <p>Rang toni (0–360°), to'yinganlik (%), yorqinlik (%). Rangni ko'z bilan tasavvur qilish uchun qulay.</p>
+      <div class="tag">hsl(262, 83%, 66%)</div>
+    </div>
+  </div>
+
+  <div class="note"><b>Maslahat:</b> Figma HEX ni eng birinchi ko'rsatadi. CSS da ham <strong>HEX formatidan foydalaning</strong> — qisqaroq va keng qo'llab-quvvatlanadi. RGBA faqat shaffoflik kerak bo'lganda ishlatiladi (masalan, <code style="font-family:'JetBrains Mono',monospace">rgba(139,92,246,0.5)</code> — 50% shaffof).</div>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+    <div style="background:#8b5cf6;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;font-family:'JetBrains Mono',monospace;font-size:13px">#8B5CF6</div>
+    <div style="background:rgba(139,92,246,1);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;font-family:'JetBrains Mono',monospace;font-size:13px">rgba(139,92,246,1)</div>
+    <div style="background:hsl(262,83%,66%);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;font-family:'JetBrains Mono',monospace;font-size:13px">hsl(262,83%,66%)</div>
+    <div style="background:rgba(139,92,246,0.35);color:#6d28d9;padding:10px 18px;border-radius:10px;font-weight:700;font-family:'JetBrains Mono',monospace;font-size:13px;border:1px solid rgba(139,92,246,.3)">rgba(…,0.35)</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 4 ══════════════════════════════ -->
+<section class="slide">
+  <h2>color vs background-color</h2>
+  <p>Figmada har bir elementning <strong>Fill</strong> rangi CSS da qaysi xususiyatga mos keladi — bu savolning javobi elementning turiga bog'liq.</p>
+
+  <div class="fig-window">
+    <div class="fig-topbar">
+      <div class="fig-logo">F</div>
+      <div class="fig-tool">▸</div>
+      <div class="fig-tool active">⬚</div>
+      <div class="fig-tool">T</div>
+      <div class="fig-tool">✏</div>
+      <div class="ttl">color-vs-bg.fig</div>
+    </div>
+    <div class="fig-body">
+      <div class="fig-side fig-left">
+        <div class="fig-panel-h">Layers</div>
+        <div class="fig-layer"><span class="ic">▤</span> Frame</div>
+        <div class="fig-layer ind"><span class="ic">⬚</span> Karta (div)</div>
+        <div class="fig-layer sel ind" style="margin-left:28px"><span class="ic">T</span> Salom (matn)</div>
+      </div>
+      <div class="fig-canvas" style="gap:16px;flex-direction:column;display:flex;align-items:center;justify-content:center">
+        <div style="background:#8b5cf6;padding:20px 28px;border-radius:12px;outline:2px dashed #0d99ff;outline-offset:4px">
+          <span style="color:#fff;font-size:18px;font-weight:700;outline:2px solid #0d99ff;outline-offset:2px;padding:2px 4px;border-radius:3px">Salom</span>
+        </div>
+        <div style="font-size:10px;color:#666;text-align:center;font-family:'JetBrains Mono',monospace">
+          Karta: Fill #8B5CF6 &nbsp;|&nbsp; Matn: Fill #FFFFFF
+        </div>
+      </div>
+      <div class="fig-side fig-right">
+        <div class="fig-inspect-tab" style="display:flex;border-bottom:1px solid #ececec;background:#fff;margin:-10px -9px 8px">
+          <span style="padding:8px 14px;font-size:12px;font-weight:600;color:#0d99ff;border-bottom:2px solid #0d99ff">Inspect</span>
+          <span style="padding:8px 14px;font-size:12px;font-weight:600;color:#999">Design</span>
+        </div>
+        <div class="fig-panel-h">Text (Salom)</div>
+        <div class="fig-prop-row">
+          <span class="k">Fill</span>
+          <span class="v fig-swatch"><span class="box" style="background:#fff;border:1px solid #ccc"></span>#FFFFFF</span>
+        </div>
+        <div class="fig-panel-h">CSS</div>
+        <div class="fig-prop-row" style="background:#f0fdf4">
+          <span class="k" style="color:#16a34a">color</span>
+          <span class="v" style="color:#15803d">#ffffff</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig-legend">
+    <div class="li"><div class="n">T</div> <strong>Matn (Text) elementi → Fill</strong> rangi = CSS <code style="font-family:'JetBrains Mono',monospace;background:#f1f5f9;padding:2px 6px;border-radius:4px">color</code> xususiyati</div>
+    <div class="li"><div class="n">⬚</div> <strong>Shakl (Frame/Rect) → Fill</strong> rangi = CSS <code style="font-family:'JetBrains Mono',monospace;background:#f1f5f9;padding:2px 6px;border-radius:4px">background-color</code></div>
+  </div>
+
+  <div class="code-win">
+    <pre class="code-body" data-file="rang-misol.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Rang misoli&lt;/title&gt;
+  &lt;style&gt;
+    .karta {
+      background-color: #8b5cf6;  /* Figma: karta Fill rangi */
+      padding: 24px 32px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    .karta p {
+      color: #ffffff;             /* Figma: matn Fill rangi */
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="karta"&gt;
+    &lt;p&gt;Salom&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="note info"><b>Natija:</b> Brauzerda binafsha rangdagi karta ichida oq rangli "Salom" matni ko'rinadi — xuddi Figmadagi kabi!</div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 5 ══════════════════════════════ -->
+<section class="slide">
+  <h2>Tipografiya — Figmada</h2>
+  <p>Figmada matn elementini tanlasangiz, Inspect panelida tipografiyaga oid barcha qiymatlar ko'rinadi. Ularning CSS da mos xususiyati bor.</p>
+
+  <div class="fig-window">
+    <div class="fig-topbar">
+      <div class="fig-logo">F</div>
+      <div class="fig-tool">▸</div>
+      <div class="fig-tool active">T</div>
+      <div class="fig-tool">✏</div>
+      <div class="ttl">tipografiya.fig</div>
+    </div>
+    <div class="fig-body">
+      <div class="fig-side fig-left">
+        <div class="fig-panel-h">Layers</div>
+        <div class="fig-layer"><span class="ic">▤</span> Frame</div>
+        <div class="fig-layer sel ind"><span class="ic">T</span> Xush kelibsiz</div>
+      </div>
+      <div class="fig-canvas">
+        <div style="background:#fff;border-radius:10px;padding:18px 24px;box-shadow:0 4px 16px rgba(0,0,0,.08);outline:2px solid #0d99ff;outline-offset:3px">
+          <div style="font-size:24px;font-weight:700;color:#1e293b;letter-spacing:-0.5px;line-height:32px;font-family:'Inter',sans-serif">Xush kelibsiz</div>
+        </div>
+      </div>
+      <div class="fig-side fig-right">
+        <div class="fig-inspect-tab" style="display:flex;border-bottom:1px solid #ececec;background:#fff;margin:-10px -9px 8px">
+          <span style="padding:8px 14px;font-size:12px;font-weight:600;color:#0d99ff;border-bottom:2px solid #0d99ff">Inspect</span>
+          <span style="padding:8px 14px;font-size:12px;font-weight:600;color:#999">Design</span>
+        </div>
+        <div class="fig-panel-h">Typography</div>
+        <div class="fig-prop-row"><span class="k">Font</span><span class="v">Inter</span></div>
+        <div class="fig-prop-row"><span class="k">Weight</span><span class="v">Bold / 700</span></div>
+        <div class="fig-prop-row"><span class="k">Size</span><span class="v">24</span></div>
+        <div class="fig-prop-row"><span class="k">Line h.</span><span class="v">32</span></div>
+        <div class="fig-prop-row"><span class="k">Spacing</span><span class="v">-0.5</span></div>
+        <div class="fig-panel-h">Fill</div>
+        <div class="fig-prop-row">
+          <span class="k">Color</span>
+          <span class="v fig-swatch"><span class="box" style="background:#1e293b"></span>#1E293B</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="defgrid" style="margin-top:16px">
+    <div class="defcard">
+      <h3 style="font-size:14px;color:#64748b;font-weight:600;margin-bottom:6px">Figma: Font</h3>
+      <p style="font-size:13px">Inter</p>
+      <div class="tag">font-family: 'Inter', sans-serif</div>
+    </div>
+    <div class="defcard">
+      <h3 style="font-size:14px;color:#64748b;font-weight:600;margin-bottom:6px">Figma: Weight</h3>
+      <p style="font-size:13px">Bold / 700</p>
+      <div class="tag">font-weight: 700</div>
+    </div>
+    <div class="defcard">
+      <h3 style="font-size:14px;color:#64748b;font-weight:600;margin-bottom:6px">Figma: Size</h3>
+      <p style="font-size:13px">24 → 24px</p>
+      <div class="tag">font-size: 24px</div>
+    </div>
+    <div class="defcard">
+      <h3 style="font-size:14px;color:#64748b;font-weight:600;margin-bottom:6px">Figma: Line height</h3>
+      <p style="font-size:13px">32 → 32px</p>
+      <div class="tag">line-height: 32px</div>
+    </div>
+    <div class="defcard">
+      <h3 style="font-size:14px;color:#64748b;font-weight:600;margin-bottom:6px">Figma: Spacing</h3>
+      <p style="font-size:13px">-0.5 → -0.5px</p>
+      <div class="tag">letter-spacing: -0.5px</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 6 ══════════════════════════════ -->
+<section class="slide">
+  <h2>Google Fonts — shrift ulash</h2>
+  <p>Figmadagi <strong>Inter</strong> yoki boshqa shrift veb-saytingizda avtomatik ko'rinmaydi. Uni <strong>Google Fonts</strong> orqali ulash kerak.</p>
+
+  <div class="steps">
+    <div class="step"><strong>fonts.google.com</strong> saytiga kiring</div>
+    <div class="step">Qidiruv qatoriga <strong>"Inter"</strong> yozing va topilgan fontni oching</div>
+    <div class="step">Kerakli og'irliklarni tanlang: <strong>400, 600, 700, 800</strong> (Figmada qaysi weight ishlatilsa — o'shanisini)</div>
+    <div class="step"><strong>"Get embed code"</strong> tugmasini bosing va <code style="font-family:'JetBrains Mono',monospace;background:#f1f5f9;padding:2px 6px;border-radius:4px">&lt;link&gt;</code> kodini nusxalang</div>
+    <div class="step">Nusxalangan kodni HTML faylingizning <strong>&lt;head&gt;</strong> qismiga qo'ying — CSS dan oldin</div>
+  </div>
+
+  <div class="defgrid" style="margin-top:20px">
+    <div class="defcard">
+      <div class="ico">📦</div>
+      <h3>@import usuli</h3>
+      <p>CSS faylning eng yuqorisiga yoziladi. Qulayroq, lekin biroz sekinroq yuklaydi.</p>
+      <div class="tag">@import url('...')</div>
+    </div>
+    <div class="defcard">
+      <div class="ico">🔗</div>
+      <h3>&lt;link&gt; usuli</h3>
+      <p>HTML &lt;head&gt; ichiga yoziladi. Brauzer shriftni parallel yuklaydi — tezroq ishlaydi.</p>
+      <div class="tag">&lt;link href="..."&gt;</div>
+    </div>
+  </div>
+
+  <div class="note"><b>Maslahat:</b> <code style="font-family:'JetBrains Mono',monospace">&lt;link&gt;</code> usuli tezroq ishlaydi — uni tanlang. Google Fonts avtomatik to'g'ri kodni beradi, faqat nusxalab &lt;head&gt; ga joylashtiring.</div>
+
+  <div class="code-win">
+    <pre class="code-body" data-file="index.html">&lt;!-- Google Fonts &lt;link&gt; usuli (head ichiga) --&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"&gt;
+
+&lt;!-- CSS da ishlatish --&gt;
+&lt;style&gt;
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+&lt;/style&gt;</pre>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 7 ══════════════════════════════ -->
+<section class="slide">
+  <h2>Birinchi kod — rang va font</h2>
+  <p>Quyida <strong>to'liq HTML hujjat</strong> — Google Fonts, rang va tipografiya CSS xususiyatlari birlashtirilgan. Nusxa oling va brauzerda oching.</p>
+
+  <div class="code-win">
+    <pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Rang va Font&lt;/title&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"&gt;
+  &lt;style&gt;
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 40px;
+      background: #f8fafc;
+    }
+    h1 {
+      color: #1e293b;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    p {
+      color: #64748b;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .highlight {
+      color: #8b5cf6;
+      font-weight: 700;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Xush kelibsiz&lt;/h1&gt;
+  &lt;p&gt;Bu saytga birinchi marta kirganingiz uchun tabriklaymiz!&lt;/p&gt;
+  &lt;span class="highlight"&gt;Bepul ro'yxatdan o'ting&lt;/span&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="note info"><b>Natija:</b> Brauzerda "Xush kelibsiz" sarlavhasi to'q rangli, "Bepul ro'yxatdan o'ting" binafsha rangli ko'rinadi. <b>Saqlash:</b> faylni <code style="font-family:'JetBrains Mono',monospace">index.html</code> sifatida saqlang va brauzerda ikki marta bosib oching.</div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 8 ══════════════════════════════ -->
+<section class="slide">
+  <h2>Figmadan amaliy rang olish</h2>
+  <p>Figmadagi <strong>tugma (button)</strong> komponentini tanlasak, Inspect panel uning barcha rang qiymatlarini ko'rsatadi — biz ularni to'g'ridan-to'g'ri CSS ga ko'chiramiz.</p>
+
+  <div class="fig-window">
+    <div class="fig-topbar">
+      <div class="fig-logo">F</div>
+      <div class="fig-tool">▸</div>
+      <div class="fig-tool active">⬚</div>
+      <div class="fig-tool">T</div>
+      <div class="ttl">tugma-komponent.fig</div>
+    </div>
+    <div class="fig-body">
+      <div class="fig-side fig-left">
+        <div class="fig-panel-h">Layers</div>
+        <div class="fig-layer"><span class="ic">▤</span> Frame</div>
+        <div class="fig-layer sel ind"><span class="ic">⬚</span> Button</div>
+        <div class="fig-layer ind" style="margin-left:28px"><span class="ic">T</span> Ro'yxatdan o'tish</div>
+      </div>
+      <div class="fig-canvas">
+        <div style="outline:2px solid #0d99ff;outline-offset:4px;border-radius:10px">
+          <div style="background:#6366f1;color:#fff;padding:14px 28px;border-radius:8px;font-size:16px;font-weight:600;font-family:'Inter',sans-serif;box-shadow:0 6px 20px rgba(99,102,241,.45)">Ro'yxatdan o'tish</div>
+        </div>
+      </div>
+      <div class="fig-side fig-right">
+        <div class="fig-inspect-tab" style="display:flex;border-bottom:1px solid #ececec;background:#fff;margin:-10px -9px 8px">
+          <span style="padding:8px 14px;font-size:12px;font-weight:600;color:#0d99ff;border-bottom:2px solid #0d99ff">Inspect</span>
+          <span style="padding:8px 14px;font-size:12px;font-weight:600;color:#999">Design</span>
+        </div>
+        <div class="fig-panel-h">Fill</div>
+        <div class="fig-prop-row">
+          <span class="k">Background</span>
+          <span class="v fig-swatch"><span class="box" style="background:#6366f1"></span>#6366F1</span>
+        </div>
+        <div class="fig-panel-h">Text</div>
+        <div class="fig-prop-row">
+          <span class="k">Color</span>
+          <span class="v fig-swatch"><span class="box" style="background:#fff;border:1px solid #ccc"></span>#FFFFFF</span>
+        </div>
+        <div class="fig-panel-h">Typography</div>
+        <div class="fig-prop-row"><span class="k">Font</span><span class="v">Inter</span></div>
+        <div class="fig-prop-row"><span class="k">Weight</span><span class="v">600</span></div>
+        <div class="fig-prop-row"><span class="k">Size</span><span class="v">16</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-win">
+    <pre class="code-body" data-file="tugma.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Figma tugmasi&lt;/title&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&amp;display=swap" rel="stylesheet"&gt;
+  &lt;style&gt;
+    body { margin: 40px; }
+
+    .btn {
+      background: #6366f1;     /* Figma: Button Fill */
+      color: #ffffff;           /* Figma: Text Fill */
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;          /* Figma: Size 16 */
+      font-weight: 600;         /* Figma: Weight 600 */
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button class="btn"&gt;Ro'yxatdan o'tish&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="note info"><b>Natija:</b> Figmadagi tugmaga o'xshash binafsha-ko'k tugma brauzerda ko'rinadi. Rang, shrift va o'lchamlar to'liq mos keladi.</div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 9 ══════════════════════════════ -->
+<section class="slide">
+  <h2>Amaliy topshiriq</h2>
+  <p>Ushbu qadamlarni bajaring — bu darsda o'rgangan barcha narsalarni bir joyda mustahkamlaysiz.</p>
+
+  <div class="steps">
+    <div class="step">Figmada <strong>yangi freym (Frame)</strong> yarating — masalan, 390×200 o'lchamda</div>
+    <div class="step">Freym ichiga <strong>matn elementi (T)</strong> qo'ying va "Men dasturchi bo'laman" deb yozing</div>
+    <div class="step">Matnning rangini <strong>#F472B6</strong>, o'lchamini <strong>32px</strong>, og'irligini <strong>800</strong> qiling</div>
+    <div class="step">Elementni tanlab, <strong>Inspect panelini</strong> oching — font-family, font-size, font-weight, color qiymatlarini qayd qiling</div>
+    <div class="step">Kompyuterda yangi <strong>index.html</strong> fayl oching (VS Code yoki Notepad)</div>
+    <div class="step">Google Fonts dan <strong>Inter</strong> shriftini ulab, HTML ichida to'liq hujjat yozing</div>
+    <div class="step">Figmadan olgan qiymatlar bilan CSS yozing: <code style="font-family:'JetBrains Mono',monospace;background:#f1f5f9;padding:2px 6px;border-radius:4px">color</code>, <code style="font-family:'JetBrains Mono',monospace;background:#f1f5f9;padding:2px 6px;border-radius:4px">font-size</code>, <code style="font-family:'JetBrains Mono',monospace;background:#f1f5f9;padding:2px 6px;border-radius:4px">font-weight</code></div>
+    <div class="step">Faylni saqlang va <strong>brauzerda oching</strong> — Figma dizayni bilan solishtiring</div>
+  </div>
+
+  <div class="note info"><b>Rag'bat:</b> Figmadan CSS ga "tarjima" qilish — professional veb-dasturchilarning kundalik ishi. Siz endi bu jarayonni bilasiz! Birinchi marta noto'g'ri bo'lsa ham — davom eting, har bir urinishda tajriba to'planadi.</div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 10 ══════════════════════════════ -->
+<section class="slide" style="text-align:center">
+  <div class="pill">✅ Yakun</div>
+  <h1>Nimani o'rgandik?</h1>
+  <p class="lead" style="max-width:680px;margin:0 auto 24px">3-Mavzuni muvaffaqiyatli yakunladingiz! Figma dizaynidan CSS ga rang va tipografiyani ko'chirish asoslarini o'rgandingiz.</p>
+
+  <ul class="feat" style="max-width:640px;margin:0 auto 28px;text-align:left">
+    <li>Figmada <strong>Fill bo'limida rang (HEX / RGBA)</strong> ni o'qish va CSS ga aylantirish</li>
+    <li><strong>HEX, RGB/RGBA, HSL</strong> formatlarining farqi va qachon ishlatish</li>
+    <li>Matn Fill → CSS <strong>color</strong>, shakl Fill → CSS <strong>background-color</strong></li>
+    <li>Figma Inspect dan <strong>font-family, font-size, font-weight, line-height, letter-spacing</strong> ni o'qish</li>
+    <li><strong>Google Fonts</strong> orqali Inter shriftini HTML ga ulash (&lt;link&gt; usuli)</li>
+    <li>To'liq HTML hujjat yozib, Figma komponentini CSS da takrorlash</li>
+  </ul>
+
+  <div class="note info" style="max-width:680px;margin:0 auto;text-align:left"><b>Keyingi mavzu →</b> 4-Mavzu: Spacing — Figmadan <strong>padding, margin va gap</strong> qiymatlarini CSS ga aylantirish. Elementlar orasidagi bo'shliqlarni Figmadan aniq o'qib, CSS Box Model ga mos yozishni o'rganamiz.</div>
+</section>
+
+</div><!-- /stage -->
+
+<div id="toast"></div>
+<div class="progress-line"><div class="bar" id="bar"></div></div>
+<div class="controls">
+  <button class="arrow" id="prev" aria-label="Oldingi">◀</button>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" id="next" aria-label="Keyingi">▶</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const dotsBox=document.getElementById('dots');
+const counter=document.getElementById('counter');
+const bar=document.getElementById('bar');
+const prevB=document.getElementById('prev'), nextB=document.getElementById('next');
+let cur=0; const total=slides.length;
+slides.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.textContent=String(i+1).padStart(2,'0');
+  b.addEventListener('click',()=>go(i));
+  dotsBox.appendChild(b);
+});
+const dots=[...dotsBox.children];
+function go(i){
+  if(i<0||i>=total)return;
+  slides[cur].classList.remove('active');
+  cur=i;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop=0;
+  update();
+}
+function update(){
+  counter.textContent=(cur+1)+' / '+total;
+  bar.style.width=((cur+1)/total*100)+'%';
+  prevB.disabled=cur===0; nextB.disabled=cur===total-1;
+  dots.forEach((d,i)=>{
+    d.classList.toggle('active',i===cur);
+    d.classList.toggle('visited',i<cur);
+  });
+  const a=dots[cur];
+  if(a)a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+prevB.addEventListener('click',()=>go(cur-1));
+nextB.addEventListener('click',()=>go(cur+1));
+update();
+document.addEventListener('keydown',e=>{
+  if(document.activeElement&&document.activeElement.isContentEditable)return;
+  if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){e.preventDefault();go(0)}
+  else if(e.key==='End'){e.preventDefault();go(total-1)}
+});
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+function highlight(code){
+  return code
+    .replace(/([a-zA-Z-]+)=(&quot;|")(.*?)(&quot;|")/g,'<span class="tok-attr">$1</span>=<span class="tok-str">$2$3$4</span>')
+    .replace(/(&lt;!--[\s\S]*?--&gt;)/g,'<span class="tok-com">$1</span>')
+    .replace(/(&lt;\/?)([a-zA-Z0-9]+)/g,'$1<span class="tok-tag">$2</span>');
+}
+document.querySelectorAll('pre.code-body').forEach(pre=>{
+  const raw=pre.textContent;
+  const escaped=pre.innerHTML;
+  const file=pre.dataset.file||'index.html';
+  const win=pre.closest('.code-win');
+  pre.dataset.raw=raw;
+  pre.setAttribute('contenteditable','true');
+  pre.setAttribute('spellcheck','false');
+  pre.innerHTML=highlight(escaped);
+  const head=document.createElement('div');
+  head.className='code-head';
+  head.innerHTML='<div class="lights"><span class="r"></span><span class="y"></span><span class="g"></span></div>'+
+                 '<div class="code-name">📄 '+file+'</div>'+
+                 '<div class="code-act"><button class="reset">↺ Reset</button><button class="copy">📋 Nusxa</button></div>';
+  win.insertBefore(head,pre);
+  head.querySelector('.copy').addEventListener('click',function(){
+    navigator.clipboard.writeText(pre.textContent).then(()=>{
+      this.classList.add('done');this.textContent='✓ Nusxalandi';toast('Kod nusxalandi!');
+      setTimeout(()=>{this.classList.remove('done');this.textContent='📋 Nusxa'},1600);
+    });
+  });
+  head.querySelector('.reset').addEventListener('click',function(){
+    pre.innerHTML=highlight(pre.dataset.raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
+    toast('Asl holatga qaytdi');
+  });
+});
+(function(){
+  var _a=[169,32,77,117,97,108,108,105,102,58,32,82,117,115,116,97,109,111,118,32,65,107,111,98,105,114];
+  function _b(){return String.fromCharCode.apply(null,_a);}
+  function _mk(){var e=document.createElement('div');e.id='wm';e.textContent=_b();return e;}
+  function _ensure(){if(!document.getElementById('wm'))document.body.appendChild(_mk());}
+  _ensure();
+  for(var i=0;i<5;i++){var h=document.createElement('span');h.style.cssText=i%2?'display:none':'position:absolute;left:-99999px;top:-99999px';h.textContent=_b();document.body.appendChild(h);}
+  try{var _o=new MutationObserver(function(){_ensure();});_o.observe(document.body,{childList:true,subtree:true});}catch(e){}
+  setInterval(_ensure,1500);
+  try{Object.defineProperty(window,'_x94k7t9r5_sig',{value:_b(),writable:false,configurable:false});}catch(e){}
+  try{console.log('%c'+_b(),'background:linear-gradient(90deg,#8b5cf6,#f472b6);color:#fff;padding:6px 14px;border-radius:8px;font-weight:700;font-size:13px');}catch(e){}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1-Mavzu · CSS bilan tanishuv</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a14; --bg-2:#0f0f1e;
+  --surface:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.08);
+  --text:#f8fafc; --text-dim:#94a3b8; --text-muted:#64748b;
+  --primary:#8b5cf6; --primary-2:#6366f1; --accent:#f472b6;
+  --success:#10b981; --warning:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* bg */
+.bg-effects{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.45;animation:float 20s ease-in-out infinite}
+.blob-1{width:500px;height:500px;background:var(--primary);top:-160px;left:-120px}
+.blob-2{width:440px;height:440px;background:var(--accent);bottom:-160px;right:-120px;animation-delay:-7s}
+.blob-3{width:380px;height:380px;background:var(--primary-2);top:50%;left:60%;animation-delay:-13s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-40px) scale(1.08)}66%{transform:translate(-30px,40px) scale(.94)}}
+
+/* top bar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:rgba(10,10,20,.6);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border)}
+.tb-back{display:inline-flex;align-items:center;gap:7px;color:var(--text-dim);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);transition:.2s}
+.tb-back:hover{color:var(--text);border-color:rgba(139,92,246,.4)}
+.tb-title{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--text-dim)}
+.tb-title .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 0 10px var(--primary)}
+.tb-count{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-muted);min-width:54px;text-align:right}
+@media(max-width:640px){.tb-title span.full{display:none}}
+
+/* stage */
+.stage{position:relative;z-index:1;height:100vh;display:flex;align-items:center;justify-content:center;padding:78px 22px 116px}
+.slide{display:none;width:100%;max-width:1180px;max-height:calc(100vh - 200px);overflow-y:auto;position:relative;background:linear-gradient(160deg,#ffffff,#eef1f7);color:#1e293b;border-radius:28px;padding:52px 60px;box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.9);animation:slideIn .5s cubic-bezier(.2,.7,.3,1)}
+.slide.active{display:block}
+.slide::before{content:"";position:absolute;top:-60px;right:-40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.16),transparent 70%);pointer-events:none}
+.slide::after{content:"";position:absolute;bottom:-50px;left:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(244,114,182,.14),transparent 70%);pointer-events:none}
+@keyframes slideIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.slide::-webkit-scrollbar{width:10px}
+.slide::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:10px}
+
+/* slide content */
+.slide h1{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin-bottom:20px;background:linear-gradient(120deg,#1e293b,var(--primary) 70%,var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.slide h2{font-size:clamp(24px,3.5vw,36px);font-weight:800;margin-bottom:20px;padding-left:18px;position:relative;color:#1e293b}
+.slide h2::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:6px;border-radius:6px;background:linear-gradient(var(--primary),var(--accent))}
+.slide p{font-size:clamp(15px,1.8vw,18px);color:#475569;margin-bottom:16px;max-width:900px}
+.slide p strong{color:#1e293b}
+.lead{font-size:clamp(16px,2vw,20px);color:#334155}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:30px;background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(244,114,182,.12));border:1px solid rgba(139,92,246,.25);color:var(--primary);font-size:14px;font-weight:700;margin-bottom:22px}
+
+/* lists */
+.slide ul.feat{list-style:none;margin:8px 0 18px}
+.slide ul.feat li{font-size:clamp(15px,1.8vw,17px);color:#334155;padding:8px 0 8px 30px;position:relative}
+.slide ul.feat li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 0 10px rgba(139,92,246,.5)}
+.slide ul.feat li strong{color:#1e293b}
+
+/* note box */
+.note{margin:20px 0;padding:16px 20px;border-radius:14px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-left:4px solid var(--warning);color:#78350f;font-size:15px}
+.note.info{background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.3);border-left-color:var(--primary-2);color:#3730a3}
+.note b{font-weight:700}
+
+/* definition grid */
+.defgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
+.defcard{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px;transition:.25s}
+.defcard:hover{transform:translateY(-5px);border-color:rgba(139,92,246,.4);box-shadow:0 18px 40px rgba(99,102,241,.16)}
+.defcard .ico{font-size:30px;margin-bottom:10px}
+.defcard h3{font-size:19px;font-weight:800;margin-bottom:8px;color:#1e293b}
+.defcard p{font-size:14px;color:#64748b;margin:0}
+.defcard .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--primary);background:rgba(139,92,246,.1);padding:3px 9px;border-radius:7px;margin-top:10px}
+
+/* steps */
+.steps{counter-reset:s;margin-top:10px}
+.steps .step{position:relative;padding:12px 0 12px 52px;font-size:16px;color:#334155;border-bottom:1px dashed #e2e8f0}
+.steps .step:last-child{border-bottom:0}
+.steps .step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-weight:700;display:grid;place-items:center;font-family:'JetBrains Mono',monospace}
+
+/* ===== macOS code window ===== */
+.code-win{margin:20px 0;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.35);border:1px solid #0f172a}
+.code-head{display:flex;align-items:center;gap:10px;padding:11px 14px;background:linear-gradient(90deg,#2d3548,#1e2536)}
+.lights{display:flex;gap:7px}
+.lights span{width:12px;height:12px;border-radius:50%}
+.lights .r{background:#ff5f57}.lights .y{background:#febc2e}.lights .g{background:#28c840}
+.code-name{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:#cbd5e1;font-weight:500}
+.code-act{display:flex;gap:6px}
+.code-act button{background:rgba(255,255,255,.06);border:0;color:#cbd5e1;font-size:12px;font-weight:600;padding:6px 11px;border-radius:8px;cursor:pointer;transition:.2s;font-family:inherit}
+.code-act button:hover{background:rgba(139,92,246,.5);color:#fff}
+.code-act button.done{background:var(--success);color:#fff}
+.code-body{margin:0;padding:18px 20px;background:#0d1117;color:#e6edf3;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7;white-space:pre;overflow:auto;max-height:50vh;tab-size:2;outline:none;caret-color:var(--accent)}
+.code-body:focus{background:#0e1320;box-shadow:inset 0 0 0 1px rgba(139,92,246,.4)}
+.code-body::-webkit-scrollbar{height:10px;width:10px}
+.code-body::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:10px}
+.code-body{scrollbar-color:var(--primary) transparent;scrollbar-width:thin}
+.tok-tag{color:#7ee787}.tok-attr{color:#79c0ff}.tok-str{color:#a5d6ff}.tok-com{color:#8b949e;font-style:italic}.tok-punct{color:#c9d1d9}
+
+/* toast */
+#toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%) translateY(20px);z-index:9999;background:#1e293b;color:#fff;padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid rgba(139,92,246,.4);box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== controls ===== */
+.progress-line{position:fixed;left:0;right:0;bottom:78px;height:3px;background:rgba(255,255,255,.06);z-index:39}
+.progress-line .bar{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));box-shadow:0 0 14px var(--primary);transition:width .35s}
+.controls{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;padding:14px 22px;background:rgba(10,10,20,.6);backdrop-filter:blur(20px) saturate(180%);border-top:1px solid var(--border)}
+.arrow{width:38px;height:38px;flex-shrink:0;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.arrow:hover:not(:disabled){border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.15)}
+.arrow:disabled{opacity:.35;cursor:not-allowed}
+.dots{flex:1;display:flex;gap:7px;overflow-x:auto;padding:4px;scrollbar-width:none}
+.dots::-webkit-scrollbar{display:none}
+.dots button{flex-shrink:0;width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.dots button:hover{color:var(--text);border-color:rgba(139,92,246,.4)}
+.dots button.visited{background:rgba(99,102,241,.12);color:#a5b4fc}
+.dots button.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent;transform:scale(1.08);box-shadow:0 6px 18px rgba(139,92,246,.5)}
+
+/* watermark */
+#wm{position:fixed;bottom:96px;right:12px;z-index:9999;background:rgba(15,15,25,.75);backdrop-filter:blur(10px);border:1px solid rgba(139,92,246,.3);padding:6px 14px;border-radius:20px;font-size:11px;color:rgba(255,255,255,.85);box-shadow:0 4px 20px rgba(139,92,246,.2);user-select:none;pointer-events:none}
+
+@media(max-width:640px){.slide{padding:34px 22px}.stage{padding:74px 12px 120px}}
+@media print{.topbar,.controls,.progress-line,.bg-effects,#wm{display:none}.slide{display:block!important;page-break-after:always;box-shadow:none;max-height:none;margin-bottom:20px}.stage{height:auto;display:block}body{overflow:auto}}
+</style>
+</head>
+<body>
+<div class="bg-effects"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+
+<div class="topbar">
+  <a class="tb-back" href="../index.html">← Roadmap</a>
+  <div class="tb-title"><span class="dot"></span> 1-Mavzu <span class="full">· CSS bilan tanishuv</span></div>
+  <div class="tb-count" id="counter">1 / 11</div>
+</div>
+
+<div class="stage" id="stage">
+
+  <!-- 1. TITLE -->
+  <section class="slide active" style="text-align:center">
+    <div class="pill" style="margin-left:auto;margin-right:auto">⚡ 1-Mavzu</div>
+    <h1>CSS bilan tanishuv</h1>
+    <p class="lead" style="margin:0 auto 18px">HTML bilan qurilgan sahifaga endi dizayn beramiz. CSS — sahifaga rang, shrift va chiroyli ko'rinish bag'ishlovchi til.</p>
+    <div class="note info" style="max-width:640px;margin:24px auto 0;text-align:left"><b>Dars maqsadi:</b> CSS nima ekanini, uning sintaksisini tushunish, CSS'ni HTML'ga ulashning 3 usulini o'rganish va birinchi stilingizni yozish.</div>
+  </section>
+
+  <!-- 2. CSS nima -->
+  <section class="slide">
+    <h2>CSS nima?</h2>
+    <p><strong>CSS</strong> — <em>Cascading Style Sheets</em> (kaskadli stillar jadvali). U HTML elementlarini qanday ko'rinishini belgilaydi: rang, shrift, o'lcham va joylashuv.</p>
+    <ul class="feat">
+      <li><strong>HTML = skelet:</strong> sahifaning tuzilishi va kontentini quradi</li>
+      <li><strong>CSS = kiyim/dizayn:</strong> ranglar, shriftlar va joylashuvni beradi</li>
+      <li><strong>Birga ishlaydi:</strong> HTML "nima?", CSS esa "qanday ko'rinsin?" degan savolga javob beradi</li>
+    </ul>
+    <div class="note"><b>💡 Eslab qoling:</b> Bir xil HTML sahifa turli CSS bilan butunlay boshqacha ko'rinishi mumkin — xuddi bir odam turli kiyimda boshqacha ko'ringani kabi.</div>
+  </section>
+
+  <!-- 3. CSS sintaksisi -->
+  <section class="slide">
+    <h2>CSS sintaksisi</h2>
+    <p>Har bir CSS qoidasi <strong>selektor</strong> va figurali qavs ichidagi <strong>xususiyat: qiymat</strong> juftliklaridan iborat bo'ladi. Quyida shu qoida ishlaydigan to'liq sahifa:</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;CSS sintaksisi&lt;/title&gt;
+    &lt;style&gt;
+      /* h1 - selektor: qaysi elementni stillash kerakligini bildiradi */
+      h1 {
+        color: blue;       /* xususiyat: qiymat - matn rangi ko'k */
+        font-size: 32px;   /* matn o'lchami 32 piksel */
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Quyidagi sarlavha yuqoridagi h1 qoidasi bilan stillanadi --&gt;
+    &lt;h1&gt;Salom, CSS!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <ul class="feat">
+      <li><strong>Selektor (h1):</strong> qaysi elementni stillashni bildiradi</li>
+      <li><strong>Xususiyat (color):</strong> nimani o'zgartiramiz (masalan rang)</li>
+      <li><strong>Qiymat (blue):</strong> qanday qiymat beramiz. Har bir qator <code>;</code> bilan tugaydi</li>
+    </ul>
+    <div class="note info"><b>Format:</b> <code>selektor { xususiyat: qiymat; }</code> — bu CSS'ning asosiy qolipi.</div>
+    <div class="note"><b>Natija:</b> brauzerda "Salom, CSS!" degan sarlavha ko'k rangda va 32px o'lchamda chiqadi. <b>Sinab ko'ring:</b> bu kodni nusxalab, <code>index.html</code> fayliga saqlang va brauzerda oching.</div>
+  </section>
+
+  <!-- 4. CSS ni ulashning 3 usuli -->
+  <section class="slide">
+    <h2>CSS'ni ulashning 3 usuli</h2>
+    <p>CSS'ni HTML sahifaga 3 xil yo'l bilan biriktirish mumkin:</p>
+    <div class="defgrid">
+      <div class="defcard"><div class="ico">🏷️</div><h3>Inline</h3><p>Stil to'g'ridan-to'g'ri teg ichidagi atributda yoziladi.</p><span class="tag">style="..."</span></div>
+      <div class="defcard"><div class="ico">📑</div><h3>Internal</h3><p>Stil sahifaning head qismidagi style tegi ichida yoziladi.</p><span class="tag">&lt;style&gt;</span></div>
+      <div class="defcard"><div class="ico">📁</div><h3>External</h3><p>Stil alohida .css faylda yoziladi va link orqali ulanadi.</p><span class="tag">&lt;link&gt;</span></div>
+    </div>
+    <div class="note"><b>💡</b> Eng ko'p ishlatiladigani — <b>External</b> usuli, chunki kod toza va qayta ishlatishga qulay bo'ladi.</div>
+  </section>
+
+  <!-- 5. Inline CSS -->
+  <section class="slide">
+    <h2>Inline CSS</h2>
+    <p>Bunda stil to'g'ridan-to'g'ri elementning <strong>style</strong> atributi ichiga yoziladi. Faqat o'sha bitta elementga ta'sir qiladi. Quyida to'liq, ishga tushadigan sahifa:</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Inline CSS&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- style atributi to'g'ridan-to'g'ri shu sarlavhaga stil beradi --&gt;
+    &lt;h1 style="color: red; font-size: 40px;"&gt;Bu sarlavha qizil&lt;/h1&gt;
+
+    &lt;!-- Bu matnga ham o'zining alohida stili berilgan --&gt;
+    &lt;p style="color: green;"&gt;Bu matn yashil rangda.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div class="note"><b>Natija:</b> brauzerda qizil rangli katta "Bu sarlavha qizil" sarlavhasi, uning ostida esa yashil "Bu matn yashil rangda." matni chiqadi.</div>
+    <div class="note info"><b>Eslatma:</b> bu kodni nusxalab, <code>index.html</code> nomli faylga saqlang va brauzerda oching.</div>
+    <div class="note"><b>💡 Kamchiligi:</b> Har bir elementga alohida yozish kerak bo'ladi. Ko'p element bo'lsa noqulay, shuning uchun kam tavsiya etiladi.</div>
+  </section>
+
+  <!-- 6. Internal CSS -->
+  <section class="slide">
+    <h2>Internal CSS</h2>
+    <p>Bunda barcha stillar bitta joyda — sahifaning <strong>&lt;head&gt;</strong> qismidagi <strong>&lt;style&gt;</strong> tegi ichida yoziladi. Shu sahifadagi barcha mos elementlarga ta'sir qiladi. Quyida to'liq sahifa:</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Internal CSS&lt;/title&gt;
+    &lt;!-- Barcha stillar pastdagi style tegi ichida turadi --&gt;
+    &lt;style&gt;
+      h1 {
+        color: purple;   /* hamma h1 sarlavhalar binafsha rangda */
+      }
+      p {
+        color: gray;     /* hamma p matnlar kulrang rangda */
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Bu elementlar yuqoridagi qoidalar bilan stillanadi --&gt;
+    &lt;h1&gt;Internal CSS misoli&lt;/h1&gt;
+    &lt;p&gt;Bu matn kulrang bo'ladi.&lt;/p&gt;
+    &lt;p&gt;Bu ikkinchi matn ham xuddi shunday kulrang.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div class="note"><b>Natija:</b> binafsha rangli "Internal CSS misoli" sarlavhasi va uning ostida ikkita kulrang matn chiqadi.</div>
+    <div class="note info"><b>Qulayligi:</b> Bitta sahifa uchun barcha stil bir joyda. Lekin ko'p sahifada bu stillarni takrorlash kerak bo'ladi.</div>
+  </section>
+
+  <!-- 7. External CSS -->
+  <section class="slide">
+    <h2>External CSS</h2>
+    <p>Eng yaxshi usul: stillarni alohida <strong>style.css</strong> faylga yozamiz va HTML'ga <strong>&lt;link&gt;</strong> orqali ulaymiz. Bu yerda <strong>IKKITA fayl</strong> bor — birinchisi HTML, ikkinchisi CSS:</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;External CSS&lt;/title&gt;
+    &lt;!-- link - bu HTML va CSS fayllarni bog'lovchi ko'prik --&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;External CSS misoli&lt;/h1&gt;
+    &lt;p&gt;Bu matn style.css faylidagi qoidalar bilan stillanadi.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div class="code-win"><pre class="code-body" data-file="style.css">/* Bu alohida fayl: style.css */
+h1 {
+  color: teal;        /* sarlavha ko'kish-yashil (teal) rangda */
+}
+p {
+  font-size: 18px;    /* matn o'lchami 18 piksel */
+}</pre></div>
+    <div class="note info"><b>&lt;link&gt; — ko'prik:</b> <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> qatori HTML faylni CSS fayl bilan bog'laydi. <code>href="style.css"</code> qismi qaysi CSS faylni ishlatishni ko'rsatadi. Aynan shu qator ikki faylni "ulab" turadi.</div>
+    <div class="note"><b>Muhim:</b> ikkala fayl — <code>index.html</code> va <code>style.css</code> — bitta papka (folder) ichida bo'lishi shart. Aks holda brauzer CSS faylni topa olmaydi va stillar ishlamaydi.</div>
+    <div class="note"><b>Natija:</b> "External CSS misoli" sarlavhasi ko'kish-yashil (teal) rangda, matn esa 18px o'lchamda chiqadi.</div>
+    <div class="note info"><b>💡 Tavsiya etiladi:</b> Bitta CSS fayl bir nechta sahifada ishlatiladi. Kod toza, tartibli va oson boshqariladi.</div>
+  </section>
+
+  <!-- 8. Birinchi stil -->
+  <section class="slide">
+    <h2>Birinchi stil: sahifani bezaymiz</h2>
+    <p>Endi o'rganganlarimizni birlashtiramiz. Quyida bitta to'liq sahifa — fon rangi, sarlavha va matn stillangan:</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Birinchi stilim&lt;/title&gt;
+    &lt;style&gt;
+      body {
+        background: #0f172a;            /* sahifa foni - to'q ko'k */
+        font-family: Arial, sans-serif; /* matn shrifti */
+      }
+      h1 {
+        color: #f472b6;     /* sarlavha rangi - pushti */
+        text-align: center; /* sarlavhani markazga joylash */
+      }
+      p {
+        color: #cbd5e1;     /* matn rangi - och kulrang */
+        font-size: 18px;    /* matn o'lchami */
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Mening birinchi sahifam&lt;/h1&gt;
+    &lt;p&gt;Bu sahifa CSS bilan bezatildi.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div class="note info"><b>Natija:</b> to'q ko'k fonli sahifa, markazda pushti sarlavha va och kulrang matn paydo bo'ladi.</div>
+    <div class="note"><b>Sinab ko'ring:</b> bu kodni nusxalab, <code>index.html</code> fayliga saqlang va brauzerda oching.</div>
+  </section>
+
+  <!-- 9. Amaliyot (editable) -->
+  <section class="slide">
+    <h2>Amaliyot: o'zgartirib ko'ring</h2>
+    <p>Quyidagi to'liq sahifa kodi tahrirlanadi. Ranglar va o'lchamlarni o'zgartiring, so'ng <strong>📋 Nusxa</strong> tugmasi bilan nusxalab, <code>index.html</code> fayliga saqlang va brauzerda oching.</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Amaliyot&lt;/title&gt;
+    &lt;style&gt;
+      body {
+        background: #1e293b;  /* fon rangini o'zgartirib ko'ring */
+        color: white;         /* asosiy matn rangi - oq */
+      }
+      h1 {
+        color: #8b5cf6;     /* boshqa rang sinab ko'ring, masalan #f472b6 */
+        font-size: 40px;    /* sonni kattalashtiring yoki kichraytiring */
+        text-align: center;
+      }
+      p {
+        color: #94a3b8;
+        line-height: 1.6;   /* qatorlar orasidagi masofa */
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;O'zgartirib ko'ring!&lt;/h1&gt;
+    &lt;p&gt;Ranglarni almashtiring va natijani brauzerda kuzating.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div class="note"><b>💡</b> <code>color</code> qiymatlarini (masalan <code>#8b5cf6</code>) almashtiring, faylni saqlang va brauzerda yangilang (F5) — ranglar o'zgarganini ko'rasiz.</div>
+  </section>
+
+  <!-- 10. Topshiriqlar -->
+  <section class="slide">
+    <h2>Amaliy topshiriqlar</h2>
+    <p>Mavzuni mustahkamlash uchun quyidagilarni bajaring:</p>
+    <ul class="feat">
+      <li><strong>1-topshiriq:</strong> <code>style.css</code> fayl yarating va uni HTML'ga <code>&lt;link&gt;</code> orqali ulang</li>
+      <li><strong>2-topshiriq:</strong> <code>body</code> uchun fon rangi (<code>background</code>) bering</li>
+      <li><strong>3-topshiriq:</strong> <code>h1</code> sarlavhasiga rang va <code>text-align: center</code> qo'shing</li>
+      <li><strong>4-topshiriq:</strong> Bitta <code>&lt;p&gt;</code>ni inline, ikkinchisini external CSS bilan stillab, farqni ko'ring</li>
+    </ul>
+    <div class="note info"><b>Maslahat:</b> Ranglarni tanlash uchun internetdan "HEX color picker" qidiring va yoqqan ranglarni sinab ko'ring!</div>
+  </section>
+
+  <!-- 11. Yakun -->
+  <section class="slide" style="text-align:center">
+    <div class="pill" style="margin-left:auto;margin-right:auto">✅ Yakun</div>
+    <h1>Nimani o'rgandik?</h1>
+    <ul class="feat" style="display:inline-block;text-align:left;margin:10px auto 24px">
+      <li>CSS — sahifaga dizayn beruvchi til (Cascading Style Sheets)</li>
+      <li>Sintaksis: <code>selektor { xususiyat: qiymat; }</code></li>
+      <li>CSS'ni ulashning 3 usuli: Inline, Internal, External</li>
+      <li>Birinchi stil bilan sahifani ranglarga burkash</li>
+    </ul>
+    <div class="note info" style="max-width:560px;margin:0 auto;text-align:left"><b>Keyingi mavzu →</b> 2-Mavzu: <b>Selektorlar</b> — element, class va id selektorlari bilan kerakli elementni aniq nishonga olishni o'rganamiz.</div>
+  </section>
+
+</div>
+
+<div id="toast"></div>
+
+<div class="progress-line"><div class="bar" id="bar"></div></div>
+<div class="controls">
+  <button class="arrow" id="prev" aria-label="Oldingi">◀</button>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" id="next" aria-label="Keyingi">▶</button>
+</div>
+
+<script>
+/* ===== Slide engine ===== */
+const slides=[...document.querySelectorAll('.slide')];
+const dotsBox=document.getElementById('dots');
+const counter=document.getElementById('counter');
+const bar=document.getElementById('bar');
+const prevB=document.getElementById('prev'), nextB=document.getElementById('next');
+let cur=0; const total=slides.length;
+
+slides.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.textContent=String(i+1).padStart(2,'0');
+  b.addEventListener('click',()=>go(i));
+  dotsBox.appendChild(b);
+});
+const dots=[...dotsBox.children];
+
+function go(i){
+  if(i<0||i>=total)return;
+  slides[cur].classList.remove('active');
+  cur=i;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop=0;
+  update();
+}
+function update(){
+  counter.textContent=(cur+1)+' / '+total;
+  bar.style.width=((cur+1)/total*100)+'%';
+  prevB.disabled=cur===0; nextB.disabled=cur===total-1;
+  dots.forEach((d,i)=>{
+    d.classList.toggle('active',i===cur);
+    d.classList.toggle('visited',i<cur);
+  });
+  const a=dots[cur];
+  if(a)a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+prevB.addEventListener('click',()=>go(cur-1));
+nextB.addEventListener('click',()=>go(cur+1));
+update();
+
+/* keyboard */
+document.addEventListener('keydown',e=>{
+  if(document.activeElement&&document.activeElement.isContentEditable)return;
+  if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){e.preventDefault();go(0)}
+  else if(e.key==='End'){e.preventDefault();go(total-1)}
+});
+
+/* ===== Code windows ===== */
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+function highlight(code){
+  // 'code' is already HTML-escaped text. Order matters: attributes first so that
+  // the markup we inject (which itself contains class="...") is never re-matched.
+  return code
+    .replace(/([a-zA-Z-]+)=(&quot;|")(.*?)(&quot;|")/g,'<span class="tok-attr">$1</span>=<span class="tok-str">$2$3$4</span>')
+    .replace(/(&lt;!--[\s\S]*?--&gt;)/g,'<span class="tok-com">$1</span>')
+    .replace(/(&lt;\/?)([a-zA-Z0-9]+)/g,'$1<span class="tok-tag">$2</span>');
+}
+document.querySelectorAll('pre.code-body').forEach(pre=>{
+  const raw=pre.textContent;           // unescaped real text (for copy)
+  const escaped=pre.innerHTML;          // escaped version (for display)
+  const file=pre.dataset.file||'index.html';
+  const win=pre.closest('.code-win');
+  pre.dataset.raw=raw;
+  pre.setAttribute('contenteditable','true');
+  pre.setAttribute('spellcheck','false');
+  pre.innerHTML=highlight(escaped);
+  const head=document.createElement('div');
+  head.className='code-head';
+  head.innerHTML='<div class="lights"><span class="r"></span><span class="y"></span><span class="g"></span></div>'+
+                 '<div class="code-name">📄 '+file+'</div>'+
+                 '<div class="code-act"><button class="reset">↺ Reset</button><button class="copy">📋 Nusxa</button></div>';
+  win.insertBefore(head,pre);
+  head.querySelector('.copy').addEventListener('click',function(){
+    navigator.clipboard.writeText(pre.textContent).then(()=>{
+      this.classList.add('done');this.textContent='✓ Nusxalandi';toast('Kod nusxalandi!');
+      setTimeout(()=>{this.classList.remove('done');this.textContent='📋 Nusxa'},1600);
+    });
+  });
+  head.querySelector('.reset').addEventListener('click',function(){
+    pre.innerHTML=highlight(pre.dataset.raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
+    toast('Asl holatga qaytdi');
+  });
+});
+
+/* ===== Watermark ===== */
+(function(){
+  var _a=[169,32,77,117,97,108,108,105,102,58,32,82,117,115,116,97,109,111,118,32,65,107,111,98,105,114];
+  function _b(){return String.fromCharCode.apply(null,_a);}
+  function _mk(){var e=document.createElement('div');e.id='wm';e.textContent=_b();return e;}
+  function _ensure(){if(!document.getElementById('wm'))document.body.appendChild(_mk());}
+  _ensure();
+  for(var i=0;i<5;i++){var h=document.createElement('span');h.style.cssText=i%2?'display:none':'position:absolute;left:-99999px;top:-99999px';h.textContent=_b();document.body.appendChild(h);}
+  try{var _o=new MutationObserver(function(){_ensure();});_o.observe(document.body,{childList:true,subtree:true});}catch(e){}
+  setInterval(_ensure,1500);
+  try{Object.defineProperty(window,'_x94k7t9r5_sig',{value:_b(),writable:false,configurable:false});}catch(e){}
+  try{console.log('%c'+_b(),'background:linear-gradient(90deg,#8b5cf6,#f472b6);color:#fff;padding:6px 14px;border-radius:8px;font-weight:700;font-size:13px');}catch(e){}
+})();
+</script>
+</body>
+</html>

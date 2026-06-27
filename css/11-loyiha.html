@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11-Mavzu · Amaliyot loyiha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a14; --bg-2:#0f0f1e;
+  --surface:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.08);
+  --text:#f8fafc; --text-dim:#94a3b8; --text-muted:#64748b;
+  --primary:#8b5cf6; --primary-2:#6366f1; --accent:#f472b6;
+  --success:#10b981; --warning:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* bg */
+.bg-effects{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.45;animation:float 20s ease-in-out infinite}
+.blob-1{width:500px;height:500px;background:var(--primary);top:-160px;left:-120px}
+.blob-2{width:440px;height:440px;background:var(--accent);bottom:-160px;right:-120px;animation-delay:-7s}
+.blob-3{width:380px;height:380px;background:var(--primary-2);top:50%;left:60%;animation-delay:-13s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-40px) scale(1.08)}66%{transform:translate(-30px,40px) scale(.94)}}
+
+/* top bar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:rgba(10,10,20,.6);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border)}
+.tb-back{display:inline-flex;align-items:center;gap:7px;color:var(--text-dim);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);transition:.2s}
+.tb-back:hover{color:var(--text);border-color:rgba(139,92,246,.4)}
+.tb-title{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--text-dim)}
+.tb-title .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 0 10px var(--primary)}
+.tb-count{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-muted);min-width:54px;text-align:right}
+@media(max-width:640px){.tb-title span.full{display:none}}
+
+/* stage */
+.stage{position:relative;z-index:1;height:100vh;display:flex;align-items:center;justify-content:center;padding:78px 22px 116px}
+.slide{display:none;width:100%;max-width:1180px;max-height:calc(100vh - 200px);overflow-y:auto;position:relative;background:linear-gradient(160deg,#ffffff,#eef1f7);color:#1e293b;border-radius:28px;padding:52px 60px;box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.9);animation:slideIn .5s cubic-bezier(.2,.7,.3,1)}
+.slide.active{display:block}
+.slide::before{content:"";position:absolute;top:-60px;right:-40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.16),transparent 70%);pointer-events:none}
+.slide::after{content:"";position:absolute;bottom:-50px;left:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(244,114,182,.14),transparent 70%);pointer-events:none}
+@keyframes slideIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.slide::-webkit-scrollbar{width:10px}
+.slide::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:10px}
+
+/* slide content */
+.slide h1{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin-bottom:20px;background:linear-gradient(120deg,#1e293b,var(--primary) 70%,var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.slide h2{font-size:clamp(24px,3.5vw,36px);font-weight:800;margin-bottom:20px;padding-left:18px;position:relative;color:#1e293b}
+.slide h2::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:6px;border-radius:6px;background:linear-gradient(var(--primary),var(--accent))}
+.slide p{font-size:clamp(15px,1.8vw,18px);color:#475569;margin-bottom:16px;max-width:900px}
+.slide p strong{color:#1e293b}
+.lead{font-size:clamp(16px,2vw,20px);color:#334155}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:30px;background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(244,114,182,.12));border:1px solid rgba(139,92,246,.25);color:var(--primary);font-size:14px;font-weight:700;margin-bottom:22px}
+
+/* lists */
+.slide ul.feat{list-style:none;margin:8px 0 18px}
+.slide ul.feat li{font-size:clamp(15px,1.8vw,17px);color:#334155;padding:8px 0 8px 30px;position:relative}
+.slide ul.feat li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 0 10px rgba(139,92,246,.5)}
+.slide ul.feat li strong{color:#1e293b}
+
+/* note box */
+.note{margin:20px 0;padding:16px 20px;border-radius:14px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-left:4px solid var(--warning);color:#78350f;font-size:15px}
+.note.info{background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.3);border-left-color:var(--primary-2);color:#3730a3}
+.note b{font-weight:700}
+
+/* definition grid */
+.defgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
+.defcard{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px;transition:.25s}
+.defcard:hover{transform:translateY(-5px);border-color:rgba(139,92,246,.4);box-shadow:0 18px 40px rgba(99,102,241,.16)}
+.defcard .ico{font-size:30px;margin-bottom:10px}
+.defcard h3{font-size:19px;font-weight:800;margin-bottom:8px;color:#1e293b}
+.defcard p{font-size:14px;color:#64748b;margin:0}
+.defcard .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--primary);background:rgba(139,92,246,.1);padding:3px 9px;border-radius:7px;margin-top:10px}
+
+/* steps */
+.steps{counter-reset:s;margin-top:10px}
+.steps .step{position:relative;padding:12px 0 12px 52px;font-size:16px;color:#334155;border-bottom:1px dashed #e2e8f0}
+.steps .step:last-child{border-bottom:0}
+.steps .step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-weight:700;display:grid;place-items:center;font-family:'JetBrains Mono',monospace}
+
+/* ===== macOS code window ===== */
+.code-win{margin:20px 0;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.35);border:1px solid #0f172a}
+.code-head{display:flex;align-items:center;gap:10px;padding:11px 14px;background:linear-gradient(90deg,#2d3548,#1e2536)}
+.lights{display:flex;gap:7px}
+.lights span{width:12px;height:12px;border-radius:50%}
+.lights .r{background:#ff5f57}.lights .y{background:#febc2e}.lights .g{background:#28c840}
+.code-name{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:#cbd5e1;font-weight:500}
+.code-act{display:flex;gap:6px}
+.code-act button{background:rgba(255,255,255,.06);border:0;color:#cbd5e1;font-size:12px;font-weight:600;padding:6px 11px;border-radius:8px;cursor:pointer;transition:.2s;font-family:inherit}
+.code-act button:hover{background:rgba(139,92,246,.5);color:#fff}
+.code-act button.done{background:var(--success);color:#fff}
+.code-body{margin:0;padding:18px 20px;background:#0d1117;color:#e6edf3;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7;white-space:pre;overflow:auto;max-height:50vh;tab-size:2;outline:none;caret-color:var(--accent)}
+.code-body:focus{background:#0e1320;box-shadow:inset 0 0 0 1px rgba(139,92,246,.4)}
+.code-body::-webkit-scrollbar{height:10px;width:10px}
+.code-body::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:10px}
+.code-body{scrollbar-color:var(--primary) transparent;scrollbar-width:thin}
+.tok-tag{color:#7ee787}.tok-attr{color:#79c0ff}.tok-str{color:#a5d6ff}.tok-com{color:#8b949e;font-style:italic}.tok-punct{color:#c9d1d9}
+
+/* toast */
+#toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%) translateY(20px);z-index:9999;background:#1e293b;color:#fff;padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid rgba(139,92,246,.4);box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== controls ===== */
+.progress-line{position:fixed;left:0;right:0;bottom:78px;height:3px;background:rgba(255,255,255,.06);z-index:39}
+.progress-line .bar{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));box-shadow:0 0 14px var(--primary);transition:width .35s}
+.controls{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;padding:14px 22px;background:rgba(10,10,20,.6);backdrop-filter:blur(20px) saturate(180%);border-top:1px solid var(--border)}
+.arrow{width:38px;height:38px;flex-shrink:0;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.arrow:hover:not(:disabled){border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.15)}
+.arrow:disabled{opacity:.35;cursor:not-allowed}
+.dots{flex:1;display:flex;gap:7px;overflow-x:auto;padding:4px;scrollbar-width:none}
+.dots::-webkit-scrollbar{display:none}
+.dots button{flex-shrink:0;width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.dots button:hover{color:var(--text);border-color:rgba(139,92,246,.4)}
+.dots button.visited{background:rgba(99,102,241,.12);color:#a5b4fc}
+.dots button.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent;transform:scale(1.08);box-shadow:0 6px 18px rgba(139,92,246,.5)}
+
+/* watermark */
+#wm{position:fixed;bottom:96px;right:12px;z-index:9999;background:rgba(15,15,25,.75);backdrop-filter:blur(10px);border:1px solid rgba(139,92,246,.3);padding:6px 14px;border-radius:20px;font-size:11px;color:rgba(255,255,255,.85);box-shadow:0 4px 20px rgba(139,92,246,.2);user-select:none;pointer-events:none}
+
+@media(max-width:640px){.slide{padding:34px 22px}.stage{padding:74px 12px 120px}}
+@media print{.topbar,.controls,.progress-line,.bg-effects,#wm{display:none}.slide{display:block!important;page-break-after:always;box-shadow:none;max-height:none;margin-bottom:20px}.stage{height:auto;display:block}body{overflow:auto}}
+</style>
+</head>
+<body>
+<div class="bg-effects"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+
+<div class="topbar">
+  <a class="tb-back" href="../index.html">← Roadmap</a>
+  <div class="tb-title"><span class="dot"></span> 11-Mavzu <span class="full">· Amaliyot loyiha</span></div>
+  <div class="tb-count" id="counter">1 / 11</div>
+</div>
+
+<div class="stage" id="stage">
+
+  <!-- 1. TITLE -->
+  <section class="slide active" style="text-align:center">
+    <div class="pill" style="margin-left:auto;margin-right:auto">⚡ 11-Mavzu</div>
+    <h1>Amaliyot loyiha: Profil kartochkasi</h1>
+    <p class="lead" style="margin:0 auto 18px">Bu — CSS bo'limining yakuniy darsi. Endi siz o'rgangan barcha bilimlardan foydalanib, chiroyli <strong>profil kartochkasini (Card)</strong> noldan yasaymiz.</p>
+    <div class="note info" style="max-width:640px;margin:24px auto 0;text-align:left"><b>Dars maqsadi:</b> HTML va CSS yordamida real, chiroyli profil kartochkasini yaratish — box model, ranglar, flexbox, border-radius, box-shadow va hover effektlarini bitta loyihada birlashtirib mustahkamlash.</div>
+  </section>
+
+  <!-- 2. Loyiha rejasi -->
+  <section class="slide">
+    <h2>Loyiha rejasi</h2>
+    <p>Kartochkani bosqichma-bosqich quramiz. Har bir qadam siz oldin o'rgangan bitta mavzuni amalda qo'llaydi:</p>
+    <div class="steps">
+      <div class="step"><strong>HTML struktura</strong> — rasm, ism, kasb va tugmani joylash</div>
+      <div class="step"><strong>Ranglar</strong> — fon, matn va aksent ranglarini tanlash</div>
+      <div class="step"><strong>Box model</strong> — padding va margin bilan bo'sh joylar</div>
+      <div class="step"><strong>Border-radius + shadow</strong> — yumaloq burchak va soya</div>
+      <div class="step"><strong>Flexbox</strong> — kartochkani ekran markaziga joylash</div>
+      <div class="step"><strong>Hover effekt</strong> — sichqoncha tegganda jonli animatsiya</div>
+    </div>
+    <div class="note info"><b>Maslahat:</b> Har bir qadamdan keyin faylni brauzerda yangilab (F5), natijani ko'rib boring.</div>
+  </section>
+
+  <!-- 3. 1-qadam: HTML struktura -->
+  <section class="slide">
+    <h2>1-qadam: HTML struktura</h2>
+    <p>Avval kartochkaning "skeletini" yasaymiz. Bitta <code>&lt;div class="card"&gt;</code> ichiga rasm, ism, kasb, tavsif va tugmani joylaymiz. Quyidagi kod — to'liq, ishlaydigan <strong>index.html</strong> fayli (hali dizaynsiz).</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;!-- charset: o'zbekcha harflar (', o', g') to'g'ri ko'rinishi uchun --&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;!-- title: brauzer yorlig'ida (tab) chiqadigan sarlavha --&gt;
+    &lt;title&gt;Profil kartochkasi&lt;/title&gt;
+    &lt;style&gt;
+      /* Hozircha bo'sh. Dizayn (CSS) kodini keyingi qadamlarda aynan shu yerga yozamiz */
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- .card = butun kartochkani o'rab turuvchi asosiy quti (konteyner) --&gt;
+    &lt;div class="card"&gt;
+      &lt;!-- Profil rasmi (avatar). src - rasm manzili, alt - rasm matni --&gt;
+      &lt;img src="https://i.pravatar.cc/150?img=12" alt="Akobir"&gt;
+      &lt;!-- Foydalanuvchi ismi --&gt;
+      &lt;h2&gt;Akobir Rustamov&lt;/h2&gt;
+      &lt;!-- Kasbi (role klassi orqali keyin stillanadi) --&gt;
+      &lt;p class="role"&gt;Frontend Developer&lt;/p&gt;
+      &lt;!-- Qisqa tavsif (bio klassi orqali keyin stillanadi) --&gt;
+      &lt;p class="bio"&gt;HTML, CSS va JavaScript bilan zamonaviy
+        veb-saytlar yarataman.&lt;/p&gt;
+      &lt;!-- Tugma --&gt;
+      &lt;button&gt;Bog'lanish&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div class="note"><b>💡</b> Hozircha sahifa bezaksiz ko'rinadi — bu normal holat. Dizaynni keyingi qadamlarda shu faylning <code>&lt;head&gt;</code> qismidagi <code>&lt;style&gt;</code> blokiga yozamiz.</div>
+  </section>
+
+  <!-- 4. 2-qadam: Asosiy stil -->
+  <section class="slide">
+    <h2>2-qadam: Asosiy stil</h2>
+    <p>Endi <code>&lt;head&gt;</code> ichidagi <code>&lt;style&gt;</code> blokiga sahifa foni va kartochkaning o'lchamlarini yozamiz. Bu yerda <strong>box model</strong> va <strong>flexbox</strong> ishga tushadi. Pastda — yangilangan to'liq <strong>index.html</strong>.</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Profil kartochkasi&lt;/title&gt;
+    &lt;style&gt;
+      /* ===== Sahifa foni va markazlash ===== */
+      body {
+        background: #f1f5f9; /* ochiq kulrang fon */
+        font-family: Arial, sans-serif; /* shrift turi */
+        margin: 0; /* brauzerning standart chetki bo'shlig'ini olib tashlaymiz */
+        min-height: 100vh; /* balandlik butun ekran bo'yicha (100% viewport) */
+        display: flex; /* flexbox: ichidagini joylashtirish uchun */
+        align-items: center; /* vertikal (yuqori-past) markaz */
+        justify-content: center; /* gorizontal (chap-o'ng) markaz */
+      }
+
+      /* ===== Kartochkaning o'zi ===== */
+      .card {
+        width: 300px; /* kenglik: 300 piksel */
+        background: #ffffff; /* oq fon */
+        border-radius: 20px; /* burchaklarni yumaloq qiladi */
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12); /* pastga yumshoq soya */
+        padding: 30px; /* ichki bo'sh joy (box model) */
+        text-align: center; /* ichidagi matnni markazga tekislaydi */
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="card"&gt;
+      &lt;img src="https://i.pravatar.cc/150?img=12" alt="Akobir"&gt;
+      &lt;h2&gt;Akobir Rustamov&lt;/h2&gt;
+      &lt;p class="role"&gt;Frontend Developer&lt;/p&gt;
+      &lt;p class="bio"&gt;HTML, CSS va JavaScript bilan zamonaviy
+        veb-saytlar yarataman.&lt;/p&gt;
+      &lt;button&gt;Bog'lanish&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <ul class="feat">
+      <li><strong>width: 300px</strong> — kartochkaning kengligi</li>
+      <li><strong>border-radius</strong> — burchaklarni yumaloq qiladi</li>
+      <li><strong>box-shadow</strong> — pastga yumshoq soya tushiradi</li>
+      <li><strong>padding: 30px</strong> — ichki bo'sh joy (box model)</li>
+      <li><strong>display: flex</strong> — kartochkani ekran markaziga joylaydi (flexbox)</li>
+    </ul>
+  </section>
+
+  <!-- 5. 3-qadam: Matn va rasm stillari -->
+  <section class="slide">
+    <h2>3-qadam: Matn va rasm stillari</h2>
+    <p>Rasmni doira shakliga keltiramiz va matnlarning rangi hamda o'lchamini sozlaymiz. Yangi qatorlarni <code>&lt;style&gt;</code> ichida, <code>.card</code> qoidasidan keyin qo'shamiz.</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Profil kartochkasi&lt;/title&gt;
+    &lt;style&gt;
+      /* ===== Sahifa foni va markazlash ===== */
+      body {
+        background: #f1f5f9;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ===== Kartochka ===== */
+      .card {
+        width: 300px;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        padding: 30px;
+        text-align: center;
+      }
+
+      /* ===== YANGI: Profil rasmi ===== */
+      .card img {
+        width: 110px; /* eni */
+        height: 110px; /* bo'yi (eni = bo'yi, ya'ni kvadrat) */
+        border-radius: 50%; /* kvadratni mukammal doiraga aylantiradi */
+        object-fit: cover; /* rasm cho'zilmasdan, kesib to'ldiradi */
+        border: 4px solid #8b5cf6; /* binafsha ramka */
+      }
+
+      /* ===== YANGI: Matnlar ===== */
+      .card h2 {
+        color: #1e293b; /* quyuq rang (ism) */
+        margin: 16px 0 4px; /* tepadan 16px, pastdan 4px bo'shliq */
+      }
+      .role {
+        color: #8b5cf6; /* binafsha rang (kasb) */
+        font-weight: bold; /* qalin harf */
+        margin: 0 0 12px;
+      }
+      .bio {
+        color: #64748b; /* kulrang (tavsif) */
+        font-size: 14px; /* kichikroq matn */
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="card"&gt;
+      &lt;img src="https://i.pravatar.cc/150?img=12" alt="Akobir"&gt;
+      &lt;h2&gt;Akobir Rustamov&lt;/h2&gt;
+      &lt;p class="role"&gt;Frontend Developer&lt;/p&gt;
+      &lt;p class="bio"&gt;HTML, CSS va JavaScript bilan zamonaviy
+        veb-saytlar yarataman.&lt;/p&gt;
+      &lt;button&gt;Bog'lanish&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div class="note"><b>💡</b> <code>border-radius: 50%</code> kvadrat rasmni mukammal doiraga aylantiradi. <code>object-fit: cover</code> esa rasmni cho'zilmasdan to'ldiradi.</div>
+  </section>
+
+  <!-- 6. 4-qadam: Tugma stili -->
+  <section class="slide">
+    <h2>4-qadam: Tugma stili</h2>
+    <p>Tugmani chiroyli qilamiz: gradient fon, oq matn, yumaloq burchak va sichqoncha tegganda "qo'l" kursori. Yangi <code>.card button</code> qoidasini <code>&lt;style&gt;</code> ichiga qo'shamiz.</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Profil kartochkasi&lt;/title&gt;
+    &lt;style&gt;
+      body {
+        background: #f1f5f9;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .card {
+        width: 300px;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        padding: 30px;
+        text-align: center;
+      }
+      .card img {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #8b5cf6;
+      }
+      .card h2 { color: #1e293b; margin: 16px 0 4px; }
+      .role { color: #8b5cf6; font-weight: bold; margin: 0 0 12px; }
+      .bio { color: #64748b; font-size: 14px; }
+
+      /* ===== YANGI: Tugma ===== */
+      .card button {
+        margin-top: 18px; /* tepadan bo'shliq */
+        background: linear-gradient(135deg, #8b5cf6, #f472b6); /* ikki rangli gradient fon */
+        color: #ffffff; /* oq matn */
+        border: none; /* brauzerning standart ramkasini olib tashlaydi */
+        padding: 12px 28px; /* ichki bo'shliq: balandlik va kenglik */
+        border-radius: 30px; /* tabletka shakli */
+        font-size: 15px; /* harf o'lchami */
+        font-weight: bold; /* qalin harf */
+        cursor: pointer; /* sichqoncha "qo'l" ko'rinishiga o'tadi */
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="card"&gt;
+      &lt;img src="https://i.pravatar.cc/150?img=12" alt="Akobir"&gt;
+      &lt;h2&gt;Akobir Rustamov&lt;/h2&gt;
+      &lt;p class="role"&gt;Frontend Developer&lt;/p&gt;
+      &lt;p class="bio"&gt;HTML, CSS va JavaScript bilan zamonaviy
+        veb-saytlar yarataman.&lt;/p&gt;
+      &lt;button&gt;Bog'lanish&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <ul class="feat">
+      <li><strong>linear-gradient</strong> — ikki rangli silliq o'tish foni</li>
+      <li><strong>border: none</strong> — brauzerning standart ramkasini olib tashlaydi</li>
+      <li><strong>border-radius: 30px</strong> — tugmani "tabletka" shakliga keltiradi</li>
+      <li><strong>cursor: pointer</strong> — sichqoncha "qo'l" ko'rinishiga o'tadi</li>
+    </ul>
+  </section>
+
+  <!-- 7. 5-qadam: Hover effekt -->
+  <section class="slide">
+    <h2>5-qadam: Hover effekt</h2>
+    <p>Endi eng qiziq qismi — kartochkaga sichqoncha tegganda u biroz ko'tariladi va soyasi kattalashadi. Sirini <code>transition</code> beradi. <code>.card</code> ga <code>transition</code> qo'shamiz va yangi <code>.card:hover</code> qoidasini yozamiz.</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Profil kartochkasi&lt;/title&gt;
+    &lt;style&gt;
+      body {
+        background: #f1f5f9;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .card {
+        width: 300px;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        padding: 30px;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s; /* YANGI: o'zgarishlar 0.3 soniyada silliq bo'ladi */
+      }
+
+      /* ===== YANGI: sichqoncha tegganda (hover) ===== */
+      .card:hover {
+        transform: translateY(-8px); /* kartani 8 piksel yuqoriga ko'taradi */
+        box-shadow: 0 20px 45px rgba(139,92,246,0.35); /* soya kattalashadi */
+      }
+
+      .card img {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #8b5cf6;
+      }
+      .card h2 { color: #1e293b; margin: 16px 0 4px; }
+      .role { color: #8b5cf6; font-weight: bold; margin: 0 0 12px; }
+      .bio { color: #64748b; font-size: 14px; }
+      .card button {
+        margin-top: 18px;
+        background: linear-gradient(135deg, #8b5cf6, #f472b6);
+        color: #ffffff;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="card"&gt;
+      &lt;img src="https://i.pravatar.cc/150?img=12" alt="Akobir"&gt;
+      &lt;h2&gt;Akobir Rustamov&lt;/h2&gt;
+      &lt;p class="role"&gt;Frontend Developer&lt;/p&gt;
+      &lt;p class="bio"&gt;HTML, CSS va JavaScript bilan zamonaviy
+        veb-saytlar yarataman.&lt;/p&gt;
+      &lt;button&gt;Bog'lanish&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div class="note"><b>💡 Eslab qoling:</b> <code>transition</code> ni asosiy <code>.card</code> ga yozamiz — shunda effekt sichqoncha kelganda ham, ketganda ham silliq ishlaydi. <code>translateY(-8px)</code> kartochkani 8 piksel yuqoriga ko'taradi.</div>
+  </section>
+
+  <!-- 8. TO'LIQ KOD -->
+  <section class="slide">
+    <h2>To'liq kod (bitta fayl)</h2>
+    <p>Quyida butun loyiha — HTML va CSS bitta <code>index.html</code> faylda, har bir qatori izohlangan. Uni to'liq nusxalab, brauzerda oching va ishlaganini ko'ring 👇</p>
+    <div class="code-win"><pre class="code-body" data-file="index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;!-- Sahifa kodlashi: o'zbekcha belgilar to'g'ri ko'rinadi --&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;!-- Telefon va planshetlarda to'g'ri masshtab uchun --&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;!-- Brauzer yorlig'idagi sarlavha --&gt;
+    &lt;title&gt;Profil kartochkasi&lt;/title&gt;
+    &lt;style&gt;
+      /* ===== Sahifa foni va markazlash (flexbox) ===== */
+      body {
+        background: #f1f5f9; /* ochiq kulrang fon */
+        font-family: Arial, sans-serif; /* o'qishga qulay shrift */
+        margin: 0; /* standart chetki bo'shliqni olib tashlaymiz */
+        min-height: 100vh; /* balandlik = butun ekran */
+        display: flex; /* flexbox yoqildi */
+        align-items: center; /* vertikal markaz */
+        justify-content: center; /* gorizontal markaz */
+      }
+
+      /* ===== Kartochka (asosiy quti) ===== */
+      .card {
+        width: 300px; /* kenglik */
+        background: #ffffff; /* oq fon */
+        border-radius: 20px; /* yumaloq burchaklar */
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12); /* yumshoq soya */
+        padding: 30px; /* ichki bo'sh joy (box model) */
+        text-align: center; /* matn markazda */
+        transition: transform 0.3s, box-shadow 0.3s; /* silliq o'zgarish (hover uchun) */
+      }
+
+      /* ===== Profil rasmi ===== */
+      .card img {
+        width: 110px; /* eni */
+        height: 110px; /* bo'yi (kvadrat) */
+        border-radius: 50%; /* doiraga aylantiradi */
+        object-fit: cover; /* cho'zilmasdan to'ldiradi */
+        border: 4px solid #8b5cf6; /* binafsha ramka */
+      }
+
+      /* ===== Matnlar ===== */
+      .card h2 { color: #1e293b; margin: 16px 0 4px; } /* ism */
+      .role { color: #8b5cf6; font-weight: bold; margin: 0 0 12px; } /* kasb */
+      .bio { color: #64748b; font-size: 14px; } /* tavsif */
+
+      /* ===== Tugma ===== */
+      .card button {
+        margin-top: 18px; /* tepadan bo'shliq */
+        background: linear-gradient(135deg, #8b5cf6, #f472b6); /* gradient fon */
+        color: #ffffff; /* oq matn */
+        border: none; /* ramkasiz */
+        padding: 12px 28px; /* ichki bo'shliq */
+        border-radius: 30px; /* tabletka shakli */
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer; /* "qo'l" kursori */
+      }
+
+      /* ===== Hover: sichqoncha tegganda ===== */
+      .card:hover {
+        transform: translateY(-8px); /* 8 piksel yuqoriga ko'tariladi */
+        box-shadow: 0 20px 45px rgba(139,92,246,0.35); /* soya kattalashadi */
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Butun kartochka shu div ichida joylashgan --&gt;
+    &lt;div class="card"&gt;
+      &lt;!-- Avatar rasmi (internetdan olinadi) --&gt;
+      &lt;img src="https://i.pravatar.cc/150?img=12" alt="Akobir"&gt;
+      &lt;!-- Ism --&gt;
+      &lt;h2&gt;Akobir Rustamov&lt;/h2&gt;
+      &lt;!-- Kasb --&gt;
+      &lt;p class="role"&gt;Frontend Developer&lt;/p&gt;
+      &lt;!-- Qisqa tavsif --&gt;
+      &lt;p class="bio"&gt;HTML, CSS va JavaScript bilan zamonaviy
+        veb-saytlar yarataman.&lt;/p&gt;
+      &lt;!-- Tugma --&gt;
+      &lt;button&gt;Bog'lanish&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div class="note info"><b>Natija (ekranda nimani ko'rasiz):</b> ekran o'rtasida oq, yumaloq burchakli, soyali karta paydo bo'ladi. Tepada binafsha ramkali dumaloq rasm, ostida ism, binafsha rangli kasb, kulrang tavsif va gradientli "Bog'lanish" tugmasi. Sichqonchani kartaga tegizsangiz, u yuqoriga "suzib" chiqadi.</div>
+    <div class="note"><b>Eslatma:</b> Bu kodni nusxalab, index.html ga saqlang va brauzerda oching — kartani ko'rasiz.</div>
+  </section>
+
+  <!-- 9. Natija -->
+  <section class="slide">
+    <h2>Natija</h2>
+    <p>Tabriklaymiz! Endi ekran markazida chiroyli profil kartochkasi turibdi:</p>
+    <ul class="feat">
+      <li>Oq fonli, yumaloq burchakli va yumshoq soyali <strong>karta</strong></li>
+      <li>Binafsha ramkali <strong>doira shaklidagi rasm</strong></li>
+      <li>Ism, kasb va qisqa tavsif — markazga tekislangan</li>
+      <li>Gradient fonli, chiroyli <strong>"Bog'lanish" tugmasi</strong></li>
+      <li>Sichqoncha tegganda yuqoriga "suzib" chiqadigan <strong>hover effekt</strong></li>
+    </ul>
+    <div class="note info"><b>Sinab ko'ring:</b> Kodni <code>index.html</code> faylga saqlang va brauzerda oching. Sichqonchani karta ustiga olib boring — u jonlanadi!</div>
+  </section>
+
+  <!-- 10. Qo'shimcha topshiriqlar -->
+  <section class="slide">
+    <h2>Qo'shimcha topshiriqlar</h2>
+    <p>Loyihani yanada rivojlantirish uchun quyidagilarni mustaqil bajaring:</p>
+    <ul class="feat">
+      <li><strong>Ranglarni o'zgartiring:</strong> gradient va ramka ranglarini o'zingizga yoqqaniga almashtiring</li>
+      <li><strong>Ikkinchi card qo'shing:</strong> yana bir <code>&lt;div class="card"&gt;</code> yarating, boshqa ism va rasm bilan</li>
+      <li><strong>Grid bilan joylang:</strong> kartalarni <code>display: grid</code> yordamida yonma-yon, chiroyli to'rga joylashtiring</li>
+    </ul>
+    <div class="note"><b>💡</b> Bir nechta kartani <code>display: flex; gap: 24px; flex-wrap: wrap;</code> bilan ham yonma-yon qo'yish mumkin. Sinab ko'ring!</div>
+  </section>
+
+  <!-- 11. Yakun -->
+  <section class="slide" style="text-align:center">
+    <div class="pill" style="margin-left:auto;margin-right:auto">✅ Yakun</div>
+    <h1>Tabriklaymiz! CSS bo'limi tugadi</h1>
+    <ul class="feat" style="display:inline-block;text-align:left;margin:10px auto 24px">
+      <li>Selektorlar, ranglar va matn stillari</li>
+      <li>Box model: padding, margin, border</li>
+      <li>Border-radius va box-shadow bilan dizayn</li>
+      <li>Flexbox bilan elementlarni joylash va markazlash</li>
+      <li>Hover, transition va transform bilan jonli effektlar</li>
+      <li>Va nihoyat — barchasini birlashtirib real loyiha yasash!</li>
+    </ul>
+    <div class="note info" style="max-width:580px;margin:0 auto;text-align:left"><b>Keyingi bo'lim →</b> <b>Tailwind CSS</b> bilan tezroq dizayn — endi har bir stilni qo'lda yozmasdan, tayyor klasslar yordamida bir necha barobar tez va qulay dizayn qilishni o'rganamiz.</div>
+  </section>
+
+</div>
+
+<div id="toast"></div>
+
+<div class="progress-line"><div class="bar" id="bar"></div></div>
+<div class="controls">
+  <button class="arrow" id="prev" aria-label="Oldingi">◀</button>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" id="next" aria-label="Keyingi">▶</button>
+</div>
+
+<script>
+/* ===== Slide engine ===== */
+const slides=[...document.querySelectorAll('.slide')];
+const dotsBox=document.getElementById('dots');
+const counter=document.getElementById('counter');
+const bar=document.getElementById('bar');
+const prevB=document.getElementById('prev'), nextB=document.getElementById('next');
+let cur=0; const total=slides.length;
+
+slides.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.textContent=String(i+1).padStart(2,'0');
+  b.addEventListener('click',()=>go(i));
+  dotsBox.appendChild(b);
+});
+const dots=[...dotsBox.children];
+
+function go(i){
+  if(i<0||i>=total)return;
+  slides[cur].classList.remove('active');
+  cur=i;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop=0;
+  update();
+}
+function update(){
+  counter.textContent=(cur+1)+' / '+total;
+  bar.style.width=((cur+1)/total*100)+'%';
+  prevB.disabled=cur===0; nextB.disabled=cur===total-1;
+  dots.forEach((d,i)=>{
+    d.classList.toggle('active',i===cur);
+    d.classList.toggle('visited',i<cur);
+  });
+  const a=dots[cur];
+  if(a)a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+prevB.addEventListener('click',()=>go(cur-1));
+nextB.addEventListener('click',()=>go(cur+1));
+update();
+
+/* keyboard */
+document.addEventListener('keydown',e=>{
+  if(document.activeElement&&document.activeElement.isContentEditable)return;
+  if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){e.preventDefault();go(0)}
+  else if(e.key==='End'){e.preventDefault();go(total-1)}
+});
+
+/* ===== Code windows ===== */
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+function highlight(code){
+  // 'code' is already HTML-escaped text. Order matters: attributes first so that
+  // the markup we inject (which itself contains class="...") is never re-matched.
+  return code
+    .replace(/([a-zA-Z-]+)=(&quot;|")(.*?)(&quot;|")/g,'<span class="tok-attr">$1</span>=<span class="tok-str">$2$3$4</span>')
+    .replace(/(&lt;!--[\s\S]*?--&gt;)/g,'<span class="tok-com">$1</span>')
+    .replace(/(&lt;\/?)([a-zA-Z0-9]+)/g,'$1<span class="tok-tag">$2</span>');
+}
+document.querySelectorAll('pre.code-body').forEach(pre=>{
+  const raw=pre.textContent;           // unescaped real text (for copy)
+  const escaped=pre.innerHTML;          // escaped version (for display)
+  const file=pre.dataset.file||'index.html';
+  const win=pre.closest('.code-win');
+  pre.dataset.raw=raw;
+  pre.setAttribute('contenteditable','true');
+  pre.setAttribute('spellcheck','false');
+  pre.innerHTML=highlight(escaped);
+  const head=document.createElement('div');
+  head.className='code-head';
+  head.innerHTML='<div class="lights"><span class="r"></span><span class="y"></span><span class="g"></span></div>'+
+                 '<div class="code-name">📄 '+file+'</div>'+
+                 '<div class="code-act"><button class="reset">↺ Reset</button><button class="copy">📋 Nusxa</button></div>';
+  win.insertBefore(head,pre);
+  head.querySelector('.copy').addEventListener('click',function(){
+    navigator.clipboard.writeText(pre.textContent).then(()=>{
+      this.classList.add('done');this.textContent='✓ Nusxalandi';toast('Kod nusxalandi!');
+      setTimeout(()=>{this.classList.remove('done');this.textContent='📋 Nusxa'},1600);
+    });
+  });
+  head.querySelector('.reset').addEventListener('click',function(){
+    pre.innerHTML=highlight(pre.dataset.raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
+    toast('Asl holatga qaytdi');
+  });
+});
+
+/* ===== Watermark ===== */
+(function(){
+  var _a=[169,32,77,117,97,108,108,105,102,58,32,82,117,115,116,97,109,111,118,32,65,107,111,98,105,114];
+  function _b(){return String.fromCharCode.apply(null,_a);}
+  function _mk(){var e=document.createElement('div');e.id='wm';e.textContent=_b();return e;}
+  function _ensure(){if(!document.getElementById('wm'))document.body.appendChild(_mk());}
+  _ensure();
+  for(var i=0;i<5;i++){var h=document.createElement('span');h.style.cssText=i%2?'display:none':'position:absolute;left:-99999px;top:-99999px';h.textContent=_b();document.body.appendChild(h);}
+  try{var _o=new MutationObserver(function(){_ensure();});_o.observe(document.body,{childList:true,subtree:true});}catch(e){}
+  setInterval(_ensure,1500);
+  try{Object.defineProperty(window,'_x94k7t9r5_sig',{value:_b(),writable:false,configurable:false});}catch(e){}
+  try{console.log('%c'+_b(),'background:linear-gradient(90deg,#8b5cf6,#f472b6);color:#fff;padding:6px 14px;border-radius:8px;font-weight:700;font-size:13px');}catch(e){}
+})();
+</script>
+</body>
+</html>
